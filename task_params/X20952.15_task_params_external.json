@@ -1,0 +1,47 @@
+[
+    {
+        "unzip_input": "\"X20952.15_CSF_meta_1.TBL.with_maf.with_rsid.gz\" $tag $temp_dir True \"$chromInfo_ref_file\" \"none\" \"9\" \"10\" \"chromStart+1\" \"False\" \"True\" \"bed3+17_qtl\" 1\n"
+    },
+    {
+        "better_splitter": "-i $temp_dir/tmp_unzipped_input_${tag}.bed -o $temp_dir/unzipped_input_after_split_${tag}.bed"
+    },
+    {
+        "sort_columns": "$temp_dir/unzipped_input_w_chr_pos_${tag}.bed $temp_dir 13 $temp_dir/unzipped_input_w_chr_pos_${tag}.bed\n"
+    },
+    {
+        "compare_ref_to_dbSNP_chrPos": "$temp_dir/unzipped_input_w_chr_pos_${tag}.bed $scripts_dir ${tag} $temp_dir $dbSNP_ref_file 13 6 11 12 \"\"NR\"\" 2 \"NR\" \"\"NR\"\" \"\"NR\"\" \"false\" \"$samtools_use\" \"$reference_genome\" \"qtl\" \"false\"\n"
+    },
+    {
+        "gencode_annot": "$temp_dir/tmp_new_refs_alts_${tag}.bed ${tag} $temp_dir $hgnc_ref_file $hipFG_root/resources/hgnc_joined_cols.txt 8 \"uniprot_id\" 9 \"10\" \"NR\" \"none\" 1 0 \"none\"\n"
+    },
+    {
+        "get_fdr": "$temp_dir/tmp_new_refs_alts_${tag}.bed ${tag} $scripts_dir 4 6 \"raise10\" $temp_dir\n"
+    },
+    {
+        "join_multi_cols": "$temp_dir/tmp_new_refs_alts_${tag}.bed $temp_dir/.new_hgnc_cols_${tag}.bed $temp_dir/tmp_all_fdrs_${tag}.txt $temp_dir/unzipped_input_preformat_${tag}.bed\n"
+    },
+    {
+        "awk_script": "$temp_dir/unzipped_input_preformat_${tag}.bed $temp_dir/formatted_output_${tag}.bed\n"
+    },
+    {
+        "filter_by_fdr_nominal": "$temp_dir/formatted_output_${tag}.bed $temp_dir \"${tag}\" 5 nominally_significant 0.05\n"
+    },
+    {
+        "final_sort_signif": "$temp_dir/formatted_output_${tag}_all.bed $temp_dir 17 $temp_dir/formatted_output_${tag}_all.bed \"chrom+chromStart+chromEnd+variant_id+pval+target_strand+ref+alt+target_gene_symbol+target_ensembl_id+target+z_score_non_ref+beta_non_ref+beta_se_non_ref+FDR+non_ref_af+qtl_dist_to_target+QC_info+target_info+user_input\"\n"
+    },
+    {
+        "final_sort_signif": "$temp_dir/formatted_output_${tag}_nominally_significant.bed $temp_dir 17 $temp_dir/formatted_output_${tag}_nominally_significant.bed \"chrom+chromStart+chromEnd+variant_id+pval+target_strand+ref+alt+target_gene_symbol+target_ensembl_id+target+z_score_non_ref+beta_non_ref+beta_se_non_ref+FDR+non_ref_af+qtl_dist_to_target+QC_info+target_info+user_input\"\n"
+    },
+    {
+        "gzip_final": "$temp_dir/formatted_output_${tag}_all.bed $temp_dir/formatted_output_${tag}_all.bed.gz\n"
+    },
+    {
+        "gzip_final": "$temp_dir/formatted_output_${tag}_nominally_significant.bed $temp_dir/formatted_output_${tag}_nominally_significant.bed.gz\n"
+    },
+    {
+        "tabix_on_zipped": "$temp_dir/formatted_output_${tag}_all.bed.gz\n"
+    },
+    {
+        "tabix_on_zipped": "$temp_dir/formatted_output_${tag}_nominally_significant.bed.gz\n"
+    }
+]
