@@ -1,0 +1,83 @@
+// Setup of awk scripts and generating input parameters for nextflow config
+
+process HIPFG_NF {
+	// A different name would be good, this does a lot of things
+	// mostly related to setup
+	publishDir "00_temp", mode:"copy"
+
+	input:
+	tuple val(fileid), val(cell_type), val(biosample_type), path(input_file), val(output_directory), val(temp_directory), file(init_config), file(file_config)
+
+	output:
+	tuple val("${fileid}"), file("${fileid}_input_dict.txt"), file("${fileid}_config_dict.txt"), file("${input_file}")
+
+	script:
+	"""
+	${params.scripts_dir}/hipFG_nf.py --fileid ${fileid} --cell_type ${cell_type} --biosample_type ${biosample_type} --input_file ${input_file} --output_directory "00_out" --temp_directory "temp" --init_config ${init_config} --file_config ${file_config}
+	"""
+}
+
+process WRITE_AWK_NF {
+	// Write awk script
+	publishDir "awk_scripts", mode:"copy"
+
+	input:
+	tuple val(fileid), file(input_dict), file(config_dict), file(input_file)
+
+	output:
+	// new_config_dict, scripts_required, 						ak_dict, header_idx_dict, header_idx_dict_full
+	// tuple val("${fileid}"), file("${fileid}_input_dict.txt"), file("${fileid}_config_dict.json"), file("${fileid}_scripts_required_list.txt"), file("temp/awk_script_${fileid}.sh"), file("${fileid}_header_idx_dict.json"), file("${fileid}_header_idx_full_dict.json")
+	tuple val("${fileid}"), file("${fileid}_input_dict.txt"), file("${fileid}_config_dict.json"), file("${fileid}_scripts_required_list.txt"), file("${fileid}_dict_to_use_dict.json"), file("${fileid}_header_idx_dict.json"), file("${fileid}_header_idx_full_dict.json")
+
+	script:
+	"""
+	mkdir temp
+	${params.scripts_dir}/write_awk_nf.py --config_dict ${config_dict} --input_df ${input_dict} --is_simple_mdt ${params.is_simple_mdt}
+	# rename with fileid
+	mv config_dict.json ${fileid}_config_dict.json
+	mv scripts_required_list.txt ${fileid}_scripts_required_list.txt
+	mv header_idx_dict.json ${fileid}_header_idx_dict.json
+	mv dict_to_use_dict.json ${fileid}_dict_to_use_dict.json
+	mv header_idx_full_dict.json ${fileid}_header_idx_full_dict.json
+
+	"""
+}
+
+process SELECT_SCRIPTS {
+	// originally meant to generate auto_pipeline
+	// Will restructure to instead extract into a NF config file
+	publishDir "select_scripts", mode:"copy"
+
+	input:
+	tuple val(fileid), file(input_dict), file(config_dict), file(scripts_required), file(awk_dict), file(header_idx_dict), file(header_idx_dict_full)
+
+	output:
+	tuple val("${fileid}"), file("${fileid}_task_params.json"), file("${fileid}_task_params_external.json") //, file("${fileid}_input_args.txt"), file("${fileid}_output_args.txt")
+
+	script:
+	"""
+	mkdir temp
+    ${params.scripts_dir}/select_scripts_nf.py ${input_dict} ${config_dict} ${awk_dict} ${header_idx_dict} ${header_idx_dict_full} ${scripts_required} ${params.for_filer} ${params.is_simple_mdt}
+	mv task_params.json ${fileid}_task_params.json
+	mv task_params_external.json ${fileid}_task_params_external.json
+	mv input_args.txt ${fileid}_input_args.txt
+	mv output_args.txt ${fileid}_output_args.txt
+
+	"""
+
+}
+
+workflow {
+	// Intake mdt file
+	input_mdt = channel.fromPath("00_input/mdt_modified.tsv")
+		.splitCsv(header:true, sep:"\t")
+		.map { row -> tuple(row.fileid,row.cell_type,row.biosample_type,file(row.input_file),row.output_directory,row.temp_directory,file(row.init_config),file(row.file_config))}
+	input_mdt.view()
+
+	HIPFG_NF(input_mdt)
+	HIPFG_NF.out.view()
+	WRITE_AWK_NF(HIPFG_NF.out)
+	WRITE_AWK_NF.out.view()
+	SELECT_SCRIPTS(WRITE_AWK_NF.out)
+
+}
