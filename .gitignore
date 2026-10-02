@@ -3,6 +3,12 @@ __pycache__/
 *.py[codz]
 *.class
 
+# NextFlow Cache, Work, Settings, Logs
+.nextflow
+work
+.vscode
+.nextflow.log*
+
 # C extensions
 *.so
 
