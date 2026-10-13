@@ -11,7 +11,7 @@ from _select_scripts.sort_cols import sort_cols
 
 logger = logging.getLogger(__name__)  
 
-def create_script_qtl(input_df, config_dict, awk_dict, header_idx_dict, header_idx_dict_full, scripts_required):
+def create_script_qtl(mdt_row_dict, config_dict, awk_dict, header_idx_dict, header_idx_dict_full, scripts_required):
     """Use the previous functions to stitch together a functional script.
     Num col: the total number of columns, from which dbSNP_ref and dbSNP_alt can be derived."""
     workflow_multistep_dict = {}
@@ -41,12 +41,12 @@ def create_script_qtl(input_df, config_dict, awk_dict, header_idx_dict, header_i
     
     new_script += "\n"
     if "HGNC" in scripts_required:
-        new_script += add_gencode_annot(input_df, config_dict, awk_dict, header_idx_dict, scripts_required)
+        new_script += add_gencode_annot(mdt_row_dict, config_dict, awk_dict, header_idx_dict, scripts_required)
         tmp_files_to_join.append("$temp_dir/.new_hgnc_cols_${tag}.bed")
             
     ## search the target intervals against the genome partition
     if "genome_partition" in scripts_required:
-        new_script += lookup_target_intervals(input_df, header_idx_dict, awk_dict, config_dict,)
+        new_script += lookup_target_intervals(mdt_row_dict, header_idx_dict, awk_dict, config_dict,)
         tmp_files_to_join.append("$temp_dir/.target_pos_annot_${tag}.bed")
     
     if not ("genome_partition" in scripts_required or "HGNC" in scripts_required):

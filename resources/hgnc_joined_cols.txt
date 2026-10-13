@@ -1,0 +1,8 @@
+6	hgnc
+7	ensembl_id_no_ver
+8	ensembl_gene_id
+9	symbol
+10	refseq_accession
+11	ucsc_id
+12	uniprot_id
+13	transcript

@@ -19,11 +19,11 @@ from _select_scripts.move_old_logs import move_old_logs
 
 logger = logging.getLogger(__name__)  
 
-def main(input_df, config_dict, awk_dict, header_idx_dict, header_idx_dict_full, scripts_req, run_for_filer, is_simple_mdt): 
+def main(mdt_row_dict, config_dict, awk_dict, header_idx_dict, header_idx_dict_full, scripts_req, run_for_filer, is_simple_mdt): 
     ## get awk as dict
     workflow_param_dict = {}
 
-    pipeline_script, last_file, workflow_step_dict = get_script_start(input_df, config_dict, header_idx_dict, header_idx_dict_full, awk_dict, scripts_req)
+    pipeline_script, last_file, workflow_step_dict = get_script_start(mdt_row_dict, config_dict, header_idx_dict, header_idx_dict_full, awk_dict, scripts_req)
     workflow_param_dict.update(workflow_step_dict)
     ## 
     if config_dict["SPLIT_CHR"]:
@@ -36,24 +36,24 @@ def main(input_df, config_dict, awk_dict, header_idx_dict, header_idx_dict_full,
 
         pipeline_script = "\n".join(pipeline_script.split("\n")[:(last_line+1)])
         
-        logger.warning(f"Replacing pipeline split tag {input_df['fileid']} with <my replacement tag>")
-        pipeline_script=pipeline_script.replace("tag={}".format(input_df["fileid"]), "tag=<my replacement tag>") + "\n"
+        logger.warning(f"Replacing pipeline split tag {mdt_row_dict['fileid']} with <my replacement tag>")
+        pipeline_script=pipeline_script.replace("tag={}".format(mdt_row_dict["fileid"]), "tag=<my replacement tag>") + "\n"
     
     skip_awk = False
     
     ## write middle portion of script depending on special data types
     if config_dict["bed name"] == "bed3+17 qtl":
-        new_section, last_file, workflow_step_dict = create_script_qtl(input_df, config_dict, awk_dict, header_idx_dict, header_idx_dict_full, scripts_req)
+        new_section, last_file, workflow_step_dict = create_script_qtl(mdt_row_dict, config_dict, awk_dict, header_idx_dict, header_idx_dict_full, scripts_req)
         pipeline_script += new_section
         workflow_param_dict.update(workflow_step_dict)
         logger.info(workflow_param_dict)
 
     if config_dict["bed name"] == "bed3+11 gwas":
-        new_section, last_file = create_script_gwas(input_df, config_dict, awk_dict, header_idx_dict, header_idx_dict_full, scripts_req)
+        new_section, last_file = create_script_gwas(mdt_row_dict, config_dict, awk_dict, header_idx_dict, header_idx_dict_full, scripts_req)
         pipeline_script += new_section
     
     if config_dict["bed name"] == "bed4+19 interact":
-        new_section, last_file, skip_awk, config_dict = create_script_interaction(input_df, config_dict, awk_dict, header_idx_dict, header_idx_dict_full, scripts_req)
+        new_section, last_file, skip_awk, config_dict = create_script_interaction(mdt_row_dict, config_dict, awk_dict, header_idx_dict, header_idx_dict_full, scripts_req)
         pipeline_script += new_section
         
     new_section, last_file = get_script_awk(config_dict, last_file)
@@ -78,12 +78,12 @@ for formatted_out in $(ls $temp_dir/formatted_output_${{tag}}_chr*{type_tag}.bed
 done
 """
         
-        presplit_pipeline_script += get_script_end(input_df, last_file, header_idx_dict, awk_dict, config_dict, scripts_req, run_for_filer, is_simple_mdt)
-        new_auto_pipeline=os.path.join(input_df["temp_directory"], "auto_pipeline_{}.sh".format(input_df["fileid"]))
+        presplit_pipeline_script += get_script_end(mdt_row_dict, last_file, header_idx_dict, awk_dict, config_dict, scripts_req, run_for_filer, is_simple_mdt)
+        new_auto_pipeline=os.path.join(mdt_row_dict["temp_directory"], "auto_pipeline_{}.sh".format(mdt_row_dict["fileid"]))
         
         if os.path.exists(new_auto_pipeline):
             if not config_dict["force_overwrite"]: logger.warning("Previous auto-pipeline detected! Saving old script, awk, and sample-log alongside old run-log.")
-            move_old_logs(input_df)
+            move_old_logs(mdt_row_dict)
         
         with open(new_auto_pipeline, "w") as f:
             f.write(presplit_pipeline_script)
@@ -92,15 +92,15 @@ done
             f.write(pipeline_script)
 
     else:
-        pipeline_script += get_script_end(input_df, last_file, header_idx_dict, awk_dict, config_dict, scripts_req, run_for_filer, is_simple_mdt)
+        pipeline_script += get_script_end(mdt_row_dict, last_file, header_idx_dict, awk_dict, config_dict, scripts_req, run_for_filer, is_simple_mdt)
         
-        new_auto_pipeline=os.path.join(input_df["temp_directory"], "auto_pipeline_{}.sh".format(input_df["fileid"]))
+        new_auto_pipeline=os.path.join(mdt_row_dict["temp_directory"], "auto_pipeline_{}.sh".format(mdt_row_dict["fileid"]))
         if os.path.exists(new_auto_pipeline):
             # if not config_dict["force_overwrite"]: logger.warning("Previous auto-pipeline detected! Saving old script, awk, and sample-log alongside old run-log.")
             logger.warning("Previous auto-pipeline detected, overwriting! (Temporary Default)")
-            # move_old_logs(input_df)
+            # move_old_logs(mdt_row_dict)
                    
-        with open(os.path.join(input_df["temp_directory"], "auto_pipeline_{}.sh".format(input_df["fileid"])), "w") as f:
+        with open(os.path.join(mdt_row_dict["temp_directory"], "auto_pipeline_{}.sh".format(mdt_row_dict["fileid"])), "w") as f:
             f.write(pipeline_script)
 
     all_script_names = ["better_splitter", "compare_ref_to_dbSNP_chrPos", "complete_interact", "complete_interact_2",
@@ -111,6 +111,6 @@ done
     for script_name in all_script_names:
         if not script_name + "_script_required" in workflow_param_dict.keys(): workflow_param_dict[ script_name + "_script_required" ]=1
 
-    with open(os.path.join(input_df["temp_directory"], "env_vars_{}.sh".format(input_df["fileid"])), "w") as f:
+    with open(os.path.join(mdt_row_dict["temp_directory"], "env_vars_{}.sh".format(mdt_row_dict["fileid"])), "w") as f:
         workflow_param_dict = { k:str(workflow_param_dict[k]).replace("\"", "") for k in workflow_param_dict.keys() }
         f.write("\n".join([ "{}=\"{}\"".format(k, workflow_param_dict[k]) for k in workflow_param_dict.keys() ]))

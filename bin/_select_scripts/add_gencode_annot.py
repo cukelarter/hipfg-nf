@@ -2,16 +2,17 @@
 import logging
 import os
 import sys
+import toml
 
 logger = logging.getLogger(__name__)  
 
-def add_gencode_annot(input_df, config_dict, awk_dict, header_idx_dict, scripts_required):
+def add_gencode_annot(mdt_row_dict, config_dict, awk_dict, header_idx_dict, scripts_required):
     """Use the HGNC-Gencode file to annotate the input"""
     
     new_text = ""
     gene_table_str="none"
-    if input_df.get("target_table", "") != "NR" and input_df.get("target_table", "NR") != "NR":
-        gene_table_str=os.path.abspath(input_df["target_table"])
+    if mdt_row_dict.get("target_table", "") != "NR" and mdt_row_dict.get("target_table", "NR") != "NR":
+        gene_table_str=os.path.abspath(mdt_row_dict["target_table"])
         gene_table_str+="___"+config_dict.get("TARGET_TABLE_has_header", "NR") 
         gene_table_str+="___"+config_dict.get("TARGET_TABLE_target_col", "NR") 
         gene_table_str+="___"+config_dict.get("TARGET_TABLE_ensembl_col", "NR") 
@@ -44,15 +45,18 @@ def add_gencode_annot(input_df, config_dict, awk_dict, header_idx_dict, scripts_
             sys.exit(1)
 
     # assume wd relation to resources #TODO: unless otherwise specified? replace with TOML read?
-    target_lookup_types="./resources/target_lookup_types.txt"
-    with open(target_lookup_types,"r") as f:
-        expected_types=[ i.rstrip() for i in f ]
+    init_toml = toml.load(mdt_row_dict['init_config'])
+    resource_dir = init_toml["resource"]["resources_dir"]
+    target_lookup_types = init_toml["resource"]["target_lookup_types"]
+    target_lookup_types = target_lookup_types.replace("${resources_dir}", resource_dir).replace("$resources_dir", resource_dir)
+
+    with open(target_lookup_types, "r") as f: expected_types=[ i.rstrip() for i in f ]
     
-    if (not (config_dict.get("LOOKUP_TYPE", "NR") in expected_types)) and (input_df.get("target_table", "NR") == "NR"):
+    if (not (config_dict.get("LOOKUP_TYPE", "NR") in expected_types)) and (mdt_row_dict.get("target_table", "NR") == "NR"):
         logger.error("LOOKUP_TYPE must be a valid look-up type found in ./resources/target_lookup_types.txt")
         sys.exit(1)
 
-    if (header_idx_dict.get("LOOKUP_COL", awk_dict.get("LOOKUP_COL", "NR")) == "NR") and (input_df.get("target_table", "NR") == "NR"):
+    if (header_idx_dict.get("LOOKUP_COL", awk_dict.get("LOOKUP_COL", "NR")) == "NR") and (mdt_row_dict.get("target_table", "NR") == "NR"):
         logger.error("LOOKUP_COL must be a column present in the input data.")
         sys.exit(1)
 

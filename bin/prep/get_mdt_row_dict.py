@@ -9,7 +9,7 @@ import pandas as pd
 
 logger = logging.getLogger(__name__)
 
-def get_input_dict(
+def get_mdt_row_dict(
     mdt:str, 
     sample_line_num:int, 
     is_simple_mdt:bool, 
@@ -69,17 +69,17 @@ def get_input_dict(
     if len(input_line) != len(input_header):
         logger.warning(f"Sample #{sample_line_num-1} has {len(input_line)} columns, but the header expects {len(input_header)}. You have empty columns!")
     
-    input_dict = { val.lower().replace(" ","_"):input_line[i] for i, val in enumerate(input_header) if i<len(input_line) }
+    mdt_row_dict = { val.lower().replace(" ","_"):input_line[i] for i, val in enumerate(input_header) if i<len(input_line) }
 
     ## Everything below this seems solid?
 
     for to_sanitize in ("fileid", "temp_directory", "output_directory", "input_file"):
-        if (" " in input_dict[to_sanitize]) and not (r"\ " in input_dict[to_sanitize]):
-            input_dict[to_sanitize]=input_dict[to_sanitize].replace(" ",r"\ ")
+        if (" " in mdt_row_dict[to_sanitize]) and not (r"\ " in mdt_row_dict[to_sanitize]):
+            mdt_row_dict[to_sanitize]=mdt_row_dict[to_sanitize].replace(" ",r"\ ")
 
-    if is_simple_mdt == "false":
+    if not is_simple_mdt:
         try:
-            input_dict["data_source"] = input_dict["data_source"].replace(" ", "_")
+            mdt_row_dict["data_source"] = mdt_row_dict["data_source"].replace(" ", "_")
         except KeyError:
             logger.error("Please define Data Source or operate in simple-mdt mode.")
             sys.exit(1)
@@ -91,14 +91,14 @@ def get_input_dict(
             "project_url", "original_cell_type_name", "life_stage"]
             
         try:
-            input_dict["assay"] = input_dict["assay"].replace(" ", "_")
+            mdt_row_dict["assay"] = mdt_row_dict["assay"].replace(" ", "_")
         except KeyError:
-            input_dict["assay"] = "GWAS"
+            mdt_row_dict["assay"] = "GWAS"
             
         ## to-do: include fileID and output files in this sanitization
         for to_sanitize in ("assay",):
             for restricted_character in ("[", "]", "(", ")"):
-                input_dict[to_sanitize] = input_dict[to_sanitize].replace(restricted_character, "")
+                mdt_row_dict[to_sanitize] = mdt_row_dict[to_sanitize].replace(restricted_character, "")
             
         if for_filer:
             req_fields.append("acknowledgements")
@@ -109,11 +109,10 @@ def get_input_dict(
     
     mdt_errors = []
     for req in req_fields:
-        if req not in input_dict:
+        if req not in mdt_row_dict:
             mdt_errors.append(f"Must specify {req} in MDT.")
 
-    if not (input_dict["genome_build"] in ("hg19", "hg38")):
+    if not (mdt_row_dict["genome_build"] in ("hg19", "hg38")):
         mdt_errors.append(f"genome_build must be one of hg19 or hg38. (VALUE: {req})")
-
     
-    return input_dict, mdt_errors
+    return mdt_row_dict, mdt_errors
