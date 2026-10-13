@@ -1,0 +1,16 @@
+Cell line
+Tissue
+Primary cell
+Not applicable
+Primary tissue
+In vitro differentiated cells
+Primary culture
+Timecourse
+ESC derived
+Stem cell
+Organoid
+Induced pluripotent stem cell line
+Cell
+Immortalized cell line
+Cell type
+Fractionation

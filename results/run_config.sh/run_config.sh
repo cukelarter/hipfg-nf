@@ -1,0 +1,1 @@
+/home/jcifello/Documents/hipfg/versions/hipfg-nf/work/40/b681f1847f5d9bbdb14458bdc41354/run_config.sh

@@ -1,0 +1,982 @@
+10964C
+143B/TK^(-)neo^(R)
+15242A
+15425
+1B2C6
+1C3D3
+1C3IKEI
+22Rv1
+2C6
+8305C
+8505C
+8988T
+A172
+A204.1
+A375
+A431
+A549
+A673
+ACC112
+ACC-MESO-1
+ACC-MESO-4
+Achilles tendon
+ACHN
+Acinar cell
+Adipocyte
+Adipose
+Adipose subcutaneous
+Adipose visceral omentum
+Adrenal gland
+AG04449
+AG04450
+AG08395
+AG08396
+AG08470
+AG09309
+AG09319
+AG10803
+AG20443
+Ammon's horn
+Amnion
+Amniotic cell
+Amygdala
+Angular gyrus
+Anterior caudate
+Anterior cingulate cortex BA24
+Anulus pulposus cell
+Aorta
+Appendix
+ARH-77
+ARPE-19 EMT
+Artery
+Articular chondrocyte
+Ascending colon
+Astrocyte
+ATN-1
+Atrial appendage
+Atrium auricular region
+AZ521
+BALL-1
+Basophil
+B cell
+BE2C
+BeWo
+Bile duct
+Bipolar neuron
+Bipolar spindle neuron
+BJ
+BJAB
+Bladder
+BLaER1
+Blood
+Blood vessel
+Bone
+Bone marrow
+Brain
+Breast
+Breast mammary tissue
+Breast milk
+C4-2B
+C803
+Ca9-22
+Caco-2
+Caki2
+Calu3
+Camera-type eye
+Cardiac atrium
+Cardiac muscle cell
+Cardiac myoblast
+Cardiac myocyte
+Cardiac septum
+Cardiovascular progenitor cell
+CAR T cell
+Ca Ski
+Caudate basal ganglia
+Caudate nucleus
+CD133+
+CD14+
+CD14-CD16+
+CD14+CD16- monocyte
+CD14+ monocyte
+CD15+
+CD184+ endoderm cell
+CD19+
+CD19+ B cell
+CD1c+ myeloid dendritic cell
+CD20+
+CD3+
+CD34+
+CD34+ HSC
+CD34+ progenitor cell
+CD4+
+CD4+ alpha-beta effector memory cell
+CD4+ alpha-beta memory T cell
+CD4+ alpha-beta naive T cell
+CD4+ alpha-beta T cell
+CD4+ CD25+ alpha-beta regulatory T cell
+CD4+ CD25+ alpha-beta Treg
+CD4+ CD25+ CD127- Treg
+CD4+ CD25- CD45RA- memory conventional T cell
+CD4+ CD25+ CD45RA- memory Treg
+CD4+ CD25- CD45RA+ naive T cell
+CD4+ CD25+ CD45RA+ naive Treg
+CD4+ CD25- CD45RO+ memory cell
+CD4+ CD25- IL17+ Th17 cell
+CD4+ CD25- IL17- Th17 cell
+CD4+ CD25int CD127+ Tmem cell
+CD4+ CD25- Th cell
+CD4+ memory
+CD4+ naive
+CD56+
+CD56+ ectoderm cell
+CD56+ mesoderm cell
+CD8+ alpha-beta effector memory cell
+CD8+ alpha-beta memory cell
+CD8+ alpha-beta memory T cell
+CD8+ alpha-beta naive T cell
+CD8+ alpha-beta T cell
+CD8+ memory T cell
+CD8+ naive T cell
+CD8+ T cell
+Cell line 5637
+Cerebellar cortex
+Cerebellar hemisphere
+Cerebellum
+Cerebral meninges
+Cerebrospinal fluid
+Cervix
+ChaGo-K-1
+Chondrocyte
+Chorion
+Chorionic membrane cell
+Chorionic villus
+CHP-134
+Chrondrocytes
+Cingulate gyrus
+Circulating cell
+CMK
+COBL-a
+COLO-320
+COLO-679
+COLO-829
+COLO829
+Colon
+Coronary artery
+Corpus callosum
+Cortex
+Cruciate ligament
+CTB-1
+CWRU1
+D283 Med
+D341 Med
+D721 Med
+D98-AH2
+Daoy
+DAUDI
+Dedifferentiated mesenchymal stem cell
+Dendritic cell
+Dermal papilla cell
+Detroit 562
+Diaphragm
+Diencephalon
+Diseased heart
+DJM-1
+DLD-1
+DMS 144
+DND-41
+DOHH2
+Dorsolateral prefrontal cortex
+DS-1
+DU145
+Ductus deferens
+Duodenum
+Dura mater
+EBC-1
+EBV-transformed lymphocytes
+ECC-1
+ECC10
+ECC12
+ECC4
+EC-GI-10
+Ectodermal cell
+Ecto neural progenitor cell
+EEB
+EH
+EL
+ELF-1
+ELR
+Embryonic facial prominence
+Endodermal cell
+Endometrial microvascular endothelial cell
+Endometrium
+Endothelial progenitor cell
+Enteric smooth muscle cell
+EoL-1
+EoL-3
+Eosinophils
+Epidermal keratinocyte
+Epidermal melanocyte
+Epididymis
+Erythroblast
+Erythrocyte
+Erythroid progenitor
+ES-I3
+Esophagus
+Esophagus gastroesophageal junction
+ES-UCSF4
+ES-WA7
+Excitatory neurons
+Eye
+Eye - muscle inferior rectus
+Eye - muscle lateral
+Eye - muscle medial
+Eye - muscle superior
+Eye - vitreous humor
+F-36E
+F-36P
+Fallopian tube
+Fat
+Fat cell
+Femur
+FHs 74 Int
+Fibroblast
+Fingernail (including nail plate, eponychium and hyponychium)
+FKH-1
+Forelimb
+Frontal cortex
+Frontal cortex BA9
+Frontal lobe
+FU-RPNT-1
+FU-RPNT-2
+G-361
+G-401
+G-401.6
+G-402
+Gallbladder
+Gamma delta positive T cell
+Gastric
+Gastrocnemius medialis
+Gastroesophageal sphincter
+GCT TIB-223
+Germinal matrix
+GI-1
+Glial cell
+Gliobla
+Globus pallidus
+GM03348
+GM04503
+GM04504
+GM06990
+GM08714
+GM10248
+GM10266
+GM10847
+GM11168
+GM12801
+GM12864
+GM12865
+GM12872
+GM12873
+GM12874
+GM12875
+GM12878
+GM12891
+GM12892
+GM13976
+GM13977
+GM15510
+GM18498
+GM18499
+GM18502
+GM18505
+GM18507
+GM18508
+GM18511
+GM18517
+GM18519
+GM18520
+GM18526
+GM18858
+GM18861
+GM18867
+GM18868
+GM18870
+GM18873
+GM18907
+GM18909
+GM18951
+GM19023
+GM19025
+GM19035
+GM19043
+GM19099
+GM19193
+GM19238
+GM19239
+GM19240
+GM19324
+GM19328
+GM19351
+GM19372
+GM19395
+GM19397
+GM19438
+GM19452
+GM19455
+GM19463
+GM19467
+GM19468
+GM20000
+GM20431
+GM21360
+GM21367
+GM21381
+GM21390
+GM21423
+GM21447
+GM21515
+GM21526
+GM21528
+GM21529
+GM21576
+GM21619
+GM21717
+GM21723
+GM21737
+GM21786
+GM21825
+GM23248
+GM23338
+Gonad
+Granulocyte
+Granulocyte macrophage progenitor
+GSS
+H1836
+H1-hESC
+H4
+H54
+H7-hESC
+H9
+H9 embryoid body cell
+H9 embryoid stem cell
+HAc
+Hair follicle
+HAP-1
+HA-sp
+HBMEC
+HCC15
+HCC1599
+HCC1806
+HCC1954
+HCEC 1CT
+HCFaa
+HCM
+HCPEpiC
+HCSC-1
+HCT116
+HD-Mar2
+Heart
+HEEpiC
+HEK293
+HEK293/SLAM
+HEK293T
+HEK293-T-REx
+HeLa-S3
+Hematopoietic multipotent progenitor cell
+Hematopoietic progenitor cell
+Hematopoietic stem cell
+H-EMC-SS
+Hep-2
+Hepatic stellate cell
+Hepatocyte
+HepG2
+HEPM
+HES3-GFP
+HFF
+HFFc6
+HFF-Myc
+HFWT
+HG02571
+HG02588
+HG02610
+HG02623
+HG02642
+HG02678
+HG02759
+HG02763
+HG02798
+HG02840
+HG02852
+HG02870
+HG02884
+HG02885
+HG02938
+HG02943
+HG02970
+HG02973
+HG02981
+HG03025
+HG03039
+HG03045
+HG03060
+HG03064
+HG03066
+HG03095
+HG03097
+HG03103
+HG03108
+HG03135
+HG03139
+HG03159
+HG03175
+HG03196
+HG03280
+HG03342
+HG03354
+HG03378
+HG03432
+HG03439
+HG03442
+HG03457
+HG03460
+HG03469
+HG03520
+HG03521
+HG03558
+HG03565
+HG03571
+HG03575
+HGPS
+HGRT
+Hindlimb
+Hippocampus
+Hippocampus middle
+hIPS
+hIPS +CCl2
+HIRS-BM
+HK-2
+HKA-1
+HKBMM
+HL-60
+HL-60/S4
+HMEC
+HMF
+HNT-34
+HO-1-u-1
+HOKUG
+HPAF
+HPB-ALL
+HPDE6-E6E7
+HPF
+HRE
+HRPEpiC
+Hs 132.T
+HS-27A
+HS-5
+Hs 53.T
+Hs 5.T
+Hs 706.T
+Hs 769.T
+Hs 863.T
+Hs 925.T
+HSC-3
+HS-ES-1
+HS-ES-2R
+HSKTC
+HSMM
+HS-Os-1
+HS-PSS
+HSQ-89
+HS-SY-II
+HT-1080
+HT1080
+HT-29
+hTERT-HM
+hTERT RPE-1
+HTMMT
+HTOA
+HTR-8/SVneo
+HTST
+Hu5/E18
+HuCCT1
+HUDEP-2
+HUES48
+HUES6
+HUES64
+HuH-28
+HuH-6
+HuH-7
+HuH-7.5
+HuT 102 TIB-162
+HUVEC
+HVMF
+Hypothalamus
+HYT-1
+IA-LM
+IM95m
+Immature langerhans cell
+IMR-90
+Induced pluripotent stem cell
+Inferior parietal cortex
+Inferior temporal lobe
+Insula
+Internal male genitalia
+Intestine
+IOSE11
+iPS-11a
+iPS-15b
+iPS-18
+iPS-18a
+iPS-18c
+iPS-20b
+iPS DF 19
+iPS DF 19.11
+iPS DF 19.7
+iPS DF 4
+iPS DF 4.7
+iPS DF 6
+iPS DF 6.9
+iPS differentiation to neuron, down-syndrome donor
+iPS-NIHi11
+iPS-NIHi7
+Ishikawa
+Islet - langerhans
+Islet precursor cell
+ITO-II
+Jejunum
+JHOC-5
+JHOM-1
+JHOS-2
+JHUCS-1
+JHUEM-1
+JHUEM-14
+JHUS-nk1
+JMSU1
+Jurkat
+Jurkat clone E61
+K562
+Karpas-422
+Kasumi-1
+Kasumi-3
+Kasumi-6
+Kato III
+KBM-7
+KCL-22
+Keratinocyte
+KG-1
+KGN
+KHM-5M
+KHYG-1
+Kidney
+Kidney cortex
+Kidney tubule cell
+Ki-JK
+KLM-1
+KMLS-1
+KMS-11
+KNS-62
+KOPT-K1
+KU812
+KU-SN
+KYM-1
+L1-S8
+L1-S8R
+Large intestine
+Layer - hippocampus
+LC-1F
+Left atrium
+Left cardiac atrium
+Left ventricle
+LHCN-M2
+Li-7
+LI90
+Limb
+Liver
+Liver lobe
+LK-2
+LNCAP
+LNCaP clone FGC
+Locus coeruleus
+Locus coeruleus 
+Loucy
+LoVo
+Lower motor neurons
+LU65
+Lu99B
+Luminal epithelial cell
+Lung
+Lymph node
+Lymphocyte - B lineage
+M059J
+Macrophage
+Mallassez-derived cell
+Mammary
+Mast cell
+Mature adipocyte
+MCAS
+MCF 10A
+MCF10A-Er-Src
+MCF-7
+MDA-MB-231
+MDA-MB-453
+ME-180
+Medial frontal gyrus
+Medulla oblongata
+Medulloblastoma
+MEG-01
+MEG-A2
+Mel-2183
+Melanocyte
+Memory B cell
+Meningeal cell
+Meninx
+Mero-14
+Mero-25
+Mero-41
+Mero-48a
+Mero-82
+Mero-83
+Mero-84
+Mero-95
+Mesangial cell
+Mesenchymal
+Mesenchymal cell
+Mesenchymal stem cell
+Mesendoderm
+Mesenteric fat pad
+Mesodermal cell
+Mesothelial cell
+Metanephros
+MFH-ino
+MG63
+MIA Paca2
+Microglia
+Midbrain
+Middle frontal area BA46
+Middle frontal gyrus
+Mid frontal lobe
+Mid-neurogenesis radial glial cell
+Migratory langerhans cell
+Minor Salivary Gland
+Mitral valve
+MKL-1
+MKN1
+MKN45
+MKPL-1
+MLMA
+MM.1S
+M-MOK
+Mo
+Mobilized CD3+
+Mobilized CD34+
+Mobilized CD4+
+Mobilized CD56+
+Mobilized CD8+
+Monocyte
+Mononuclear cell
+Motor neuron
+MS-1
+Mucosa
+Mucosa of gallbladder
+Mucosa of urinary bladder
+Multipotent cord blood
+Muscle layer
+Muscle satellite cultured cell
+Muscularis
+Muscularis mucosa
+MV-4-11
+Myoblast
+Myoblast differentiation to myotubes, duchenne muscular dystrophy patient
+Myocyte
+Myoepithelial cell
+Myometrial cell
+Myotube
+Naive B cell
+Naive thymus-derived CD4+, alpha-beta T cell
+Naive thymus-derived CD8+, alpha-beta T cell
+NALM-6
+NAMALWA
+Natural killer cell
+NB-1
+NB4
+NBsusSR
+NCCIT
+NCC-IT-A3
+NCI-H1385
+NCI-H1770
+NCI-H2052
+NCI-H226
+NCI-H2452
+NCI-H28
+NCI-H358
+NCI-H441
+NCI-H460
+NCI-H650
+NCI-H727
+NCI-H82
+NCI-H929
+NCR-G1
+NEC14
+NEC15
+NEC8
+Nephron
+Nephron progenitor cell
+Neural cell
+Neural crest cell
+Neural progenitor cell
+Neural stem progenitor cell
+Neuroblastoma cell line
+Neuroepithelial stem cell
+Neuron
+Neuronal stem cell
+Neurosphere
+Neurosphere cultured cell cortex derived
+Neurosphere cultured cell ganglionic eminence derived
+Neutrophil
+NH-12
+NHA
+NHDF-Ad
+NHDF-neo
+NHEK
+NHLF
+NKM-1
+NMFH-1
+No36
+NOMO-1
+Non-malignant lung parenchymal tissue
+NOR-P1
+Not applicable
+NT2/D1
+Nucleus accumbens
+Nucleus accumbens basal ganglia
+Nucleus pulposus cell
+NUGC-4
+Occipital cortex
+Occipital lobe
+OCI-LY1
+OCI-LY3
+OCI-LY7
+Ocular tissue
+Olfactory neurosphere
+Olfactory region
+Oligodendrocyte precursors
+OMC-2
+OMC-9
+Omental fat pad
+ONE58
+ONS-76
+Optic nerve
+Orbital gyrus
+OS-RC-2
+Osteoblast
+Osteocyte
+Ovary
+OVCAR3
+P30/OHK
+P31/FUJ
+PA-1
+Panc1
+Pancreas
+Pancreatic beta-cell
+Pancreatic islets
+Paracentral gyrus
+Parathyroid adenoma
+Parietal cortex
+Parietal lobe
+Parotid gland
+PC-14
+PC-3
+PC-9
+PCM6
+PEL-cell
+Penis
+Pericardium
+Pericytes
+Perineurial cell
+Peripheral blood mononuclear cell
+Peyers patch
+PFSK-1
+Pineal gland
+Pituitary gland
+Placenta
+Placenta amnion
+Placenta chorion smooth
+Placental basal plate
+Plasma
+Pons
+Postcentral gyrus
+Posterior cingulate cortex
+Posterior vena cava
+Post-infarction diseased heart
+Prefrontal cortex
+Progenitor cell of endocrine pancreas
+ProgFib
+Promyelocytes/myelocytes PMC
+Prostate
+Prostate gland
+Psoas muscle
+PU.1+ Microglia
+Pulmonic valve
+Purified human mature erythrocytes
+Putamen
+Putamen basal ganglia
+QGP-1
+Radial glial cell
+RAJI
+Ramos B cell
+RCC
+RCC 7860
+Rectum
+Red blood cell
+Renal cell carcinoma
+Renal cortex
+Renal cortex interstitium
+Renal pelvis
+RERF-LC-AI
+Reticulocyte
+Retina
+Right atrium
+Right ventricle
+RKO
+RMS-YM
+RPMI-1788
+RPMI-2650
+RPMI-7951
+RPTEC
+RWPE1
+RWPE2
+SAEC
+Salivary acinar cell
+Salivary gland
+Saos-2 osteosarcoma cell line
+SAS
+SCH
+Schwann cell
+Sciatic nerve
+Sebocyte
+Seminal vesicle
+Sertoli cell
+Serum
+Sheath cell
+SH-SY5Y
+Sigmoid colon
+SJCRH30
+SJSA1
+Skeletal muscle
+Skeletal muscle cell
+Skeletal muscle satellite cell
+Skeletal muscle tissue
+SKG-II-SF
+Skin
+SKM-1
+SK-MEL-5
+SK-N-DZ
+SK-N-MC
+SK-N-SH
+SK-OV-3-R
+SK-PN-DW
+SKW-3
+SLVL
+Small intestine
+Small intestine terminal ileum
+Smooth muscle cell
+SNU-387
+Sperm
+Spermatozoa
+Spinal cord
+Spinal cord cervical c-1
+Spleen
+SRA 01/04
+Stomach
+StromaNKtert
+Submandibular gland
+Submaxillary gland
+Substantia nigra
+SU-DHL-6
+SUIT-2
+Superior frontal gyrus
+Superior temporal gyrus
+SW-13
+SW 1353
+SW 1573
+SW480
+SW 872
+Synoviocyte
+T3M-3
+T3M-5
+T47D
+T98G
+TASK1
+T-cell
+T cell effector/memory
+TCO-1
+TC-YIK
+TE 354.T
+Temporal lobe
+Temporal neocortex gray matter
+TEN
+Tendon cell
+Tenocyte
+Testes
+Testiculargerm
+Testis
+TFK-1
+T follicular helper cell
+TGBC14TKB
+TGBC18TKB
+TGBC2TKB
+Thalamus
+T-helper 17 cell
+T-helper 1 cell
+T-helper 22 cell
+T-helper 2 cell
+T-helper cell
+T-helper memory cell
+T-helper naive cell
+THP-1
+Throat
+Thymus
+Thyroid
+Thyroid gland
+Tibial artery
+Tibial nerve
+TM-31
+Tongue
+Tongue epidermis (fungiform papillae)
+Tonsil
+Trabecular meshwork cell
+Trachea
+Transverse colon
+Tricuspid valve
+Trophoblast
+TT1TKB
+TTC549
+TUHR10TKB
+Ty-82
+type B pancreatic cell
+U2OS
+U-87 MG
+U-937
+UCH-1
+UCSF-4
+UCSF-4star
+Umbilical cord
+Ureter
+Urethra
+Urinary bladder
+Urothelial cell
+Uterus
+Vagina
+VCaP
+Vein
+Ventricle
+Ventricular myocardium
+WA-hT
+WERI-Rb-1
+Whole blood
+Whole islet
+WI38
+WIL2-NS
+WTC11
+XPL
+Y79

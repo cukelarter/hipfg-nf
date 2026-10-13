@@ -1,0 +1,36 @@
+Adipose
+Blood
+Blood Vessel
+Bone
+Brain
+Breast
+Circulating Cell
+Connective Tissue
+Digestive
+Embryo
+Endocrine
+eye
+Eye
+Female Reproductive
+Hair Follicle
+Heart
+Immune
+Immune Organ
+iPSC
+Kidney
+Liver
+Lung
+Male Reproductive
+Muscle
+Nervous
+Not applicable
+Olfactory
+Pancreas
+Placenta
+Skeletal Muscle
+Skin
+Stem cell
+Stem Cell
+Throat
+Umbilical Cord
+Urinary
