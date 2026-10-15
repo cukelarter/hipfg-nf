@@ -51,17 +51,13 @@ process generateConfig {
 process unzipInput {
 	input:
 	path backend_config
-	val required_scripts_dict
 
 	output:
 	path "tmp_unzipped_input.bed"
 
-	when:
-	required_scripts_dict.unzip_input_script_required
-
 	script:
 	"""
-	bash unzip_input.sh ${backend_config}
+	bash ${projectDir}/bin/hipFG/src/unzip_input.sh ${backend_config}
 	"""
 }
 
@@ -97,6 +93,7 @@ workflow {
 			def fileid = row["FileID"]
             def outfile = file("mdt_${fileid}.tsv")
 			row["Temp directory"]="."
+			row["FileID"]=""
             outfile.text =
                 row.keySet().join('\t') + '\n' +
                 row.values().join('\t') + '\n'
@@ -133,10 +130,10 @@ workflow {
 *    }
 *
 *
-*	unzipInput(getConfig.out, required_scripts_dict)
 *	betterSplitter(unzipInput.out, getConfig.out, required_scripts_dict)
 */
 
+	unzipInput(generateConfig.out)
 	// publish:
 	// backend_config = generateConfig.out
 }

@@ -1,2 +1,2 @@
 FileID	Input file	Init config	File config	Genome build	Temp directory	Output directory
-test_eqtl	/home/jcifello/Documents/hipfg/inputs/eqtl_example.bed	/home/jcifello/Documents/hipfg/versions/hipfg-nf/input/resource_params.toml	/home/jcifello/Documents/hipfg/workspace/testing/eqtl/config.txt	hg38	.	/home/jcifello/Documents/hipfg/outputs/testing/nf_from_config
+	/home/jcifello/Documents/hipfg/inputs/eqtl_example.bed	/home/jcifello/Documents/hipfg/versions/hipfg-nf/input/resource_params.toml	/home/jcifello/Documents/hipfg/workspace/testing/eqtl/config.txt	hg38	.	/home/jcifello/Documents/hipfg/outputs/testing/nf_from_config
