@@ -1,8 +1,0 @@
-hgnc
-ensembl_id_no_ver
-ensembl_gene_id
-symbol
-refseq_accession
-ucsc_id
-uniprot_id
-transcript

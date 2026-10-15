@@ -5,7 +5,7 @@
 params {
     mdt: Path
 	input_backend_config: Path = 'input/env_vars_test_eqtl.sh'
-	toml_params: Path = 'input/run-params.toml'
+	params_toml: Path = 'input/resource_params.toml'
 }
 
 /*
@@ -32,7 +32,7 @@ process getConfig {
 process generateConfig {
 	input:
 	path mdt
-	path toml_params
+	path params_toml
 	// String extra_args
 
 	output:
@@ -40,8 +40,7 @@ process generateConfig {
 
 	script:
 	"""
-	# bin/hipFG/src/hipfg_app/hipfg.py --mdt ${mdt} --nextflow true
-	${projectDir}/bin/hipFG/src/hipfg.py --mdt ${mdt} --nextflow true
+	${projectDir}/bin/hipFG/src/hipfg.py --mdt ${mdt} --params_toml ${params_toml} --nextflow true
 	"""
 }
 
@@ -89,8 +88,24 @@ workflow {
 	// mdt_ch = channel.fromPath(params.mdt)
 	main:
 	// getConfig(params.mdt, params.input_backend_config)
-	print(params.mdt)
-	generateConfig(params.mdt, params.toml_params)
+	
+
+	rows_ch = channel
+        .fromPath(params.mdt)
+        .splitCsv(header: true, sep: '\t')
+        .map { row ->
+			def fileid = row["FileID"]
+            def outfile = file("mdt_${fileid}.tsv")
+			row["Temp directory"]="."
+            outfile.text =
+                row.keySet().join('\t') + '\n' +
+                row.values().join('\t') + '\n'
+
+            outfile
+        }
+
+    generateConfig(rows_ch, params.params_toml)
+	// generateConfig(params.mdt, params.params_toml)
 /*
 *	required_scripts_dict = getConfig.out.map { config_file ->
 *        def config = [:]
@@ -122,13 +137,13 @@ workflow {
 *	betterSplitter(unzipInput.out, getConfig.out, required_scripts_dict)
 */
 
-	publish:
-	backend_config = generateConfig.out
+	// publish:
+	// backend_config = generateConfig.out
 }
 
-output {
-	backend_config {
-		path { "run_config.sh" }
-	}
-}
+// output {
+// 	backend_config {
+// 		path { "run_config.sh" }
+// 	}
+// }
 
