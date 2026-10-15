@@ -40,7 +40,8 @@ process generateConfig {
 
 	script:
 	"""
-	hipfg.py --mdt ${mdt} --nextflow true
+	# bin/hipFG/src/hipfg_app/hipfg.py --mdt ${mdt} --nextflow true
+	${projectDir}/bin/hipFG/src/hipfg.py --mdt ${mdt} --nextflow true
 	"""
 }
 
