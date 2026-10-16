@@ -3,6 +3,10 @@ __pycache__/
 *.py[codz]
 *.class
 
+# hipfg-specific ignores
+logs/
+hipfg_logs/
+
 # NextFlow Cache, Work, Settings, Logs
 .nextflow
 work

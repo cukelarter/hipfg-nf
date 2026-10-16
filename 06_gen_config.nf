@@ -3,9 +3,9 @@
 */
 
 params {
-    mdt: Path
-	input_backend_config: Path = 'input/env_vars_test_eqtl.sh'
-	params_toml: Path = 'input/resource_params.toml'
+    mdt: Path = './input/mdt_luke_local.tsv' // temporary default
+	input_backend_config: Path = './input/env_vars_test_eqtl.sh'
+	params_toml: Path = './input/resource-params_relative.toml'
 }
 
 /*
@@ -29,7 +29,29 @@ process getConfig {
 /*
 * generate the required scripts using a local version of hipFG
 */
+
+process GENERATE_SCRIPTS {
+	// TODO: need to find the right parameters to make these read right
+	stageInMode 'link'
+	// publishDir "temp", mode: "copy" //,pattern: "*.bed"
+
+	input:
+	tuple path(mdt), path(params_toml), val(sample_line)
+
+	output:
+	path "run_config.sh"
+
+	script:
+	"""
+	set -x
+	uv run --project ${workflow.projectDir}/bin/hipfg/ generate-scripts --mdt ${mdt} --params_toml ${params_toml} --sample_line ${sample_line} --nextflow true
+	"""
+
+}
+
 process generateConfig {
+	// publishDir "temp", mode: "copy" //,pattern: "*.bed"
+
 	input:
 	path mdt
 	path params_toml
@@ -40,11 +62,10 @@ process generateConfig {
 
 	script:
 	"""
-	${projectDir}/bin/hipFG/src/hipfg.py --mdt ${mdt} --params_toml ${params_toml} --nextflow true
+	${workflow.projectDir}/bin/hipFG/src/hipfg.py --mdt ${mdt} --params_toml ${params_toml} --nextflow true
 	"""
+
 }
-
-
 /*
 * run the unzip_input script using just the 
 */
@@ -57,7 +78,7 @@ process unzipInput {
 
 	script:
 	"""
-	bash ${projectDir}/bin/hipFG/src/unzip_input.sh ${backend_config}
+	bash ${workflow.projectDir}/bin/hipFG/src/unzip_input.sh ${backend_config}
 	"""
 }
 
@@ -70,9 +91,6 @@ process betterSplitter {
 	output:
 	path "unzipped_input_after_split.bed"
 
-	when:
-	required_scripts_dict.better_splitter_script_required
-
 	script:
 	"""
 	bash better_splitter.sh ${unzippedInput} ${backend_config}
@@ -81,59 +99,30 @@ process betterSplitter {
 
 workflow {
 	// Generate Processing Order/Plans
-	// mdt_ch = channel.fromPath(params.mdt)
 	main:
-	// getConfig(params.mdt, params.input_backend_config)
-	
+	// TODO: This split is specific to row data, but may be too narrowly defined and colnames must be exact-typed
+	// rows_ch = channel
+    //     .fromPath(params.mdt)
+    //     .splitCsv(header: true, sep: '\t')
+    //     .map { row -> tuple(row.fileid,file(row.input_filepath),file(row.file_config),file(row.output_directory))}
+	// rows_ch.view()
 
+	// Alternative: build a "channel" that is really just channeling the row index to be read by generate_scripts
+	def n_samples=params.mdt.countLines()
 	rows_ch = channel
-        .fromPath(params.mdt)
-        .splitCsv(header: true, sep: '\t')
-        .map { row ->
-			def fileid = row["FileID"]
-            def outfile = file("mdt_${fileid}.tsv")
-			row["Temp directory"]="."
-			row["FileID"]=""
-            outfile.text =
-                row.keySet().join('\t') + '\n' +
-                row.values().join('\t') + '\n'
+		.value( tuple(file(params.mdt), file(params.params_toml)) )
+		.combine( Channel.of(2..n_samples) )
+		// .map { row -> tuple(row.mdt, row.params_toml, row.sample_line)}
+	rows_ch.view()
 
-            outfile
-        }
+	GENERATE_SCRIPTS(rows_ch)
 
-    generateConfig(rows_ch, params.params_toml)
+	// Previous use cases
+    // generateConfig(rows_ch, params.params_toml)
 	// generateConfig(params.mdt, params.params_toml)
-/*
-*	required_scripts_dict = getConfig.out.map { config_file ->
-*        def config = [:]
-*
-*        config_file.eachLine { line ->
-*            line = line.trim()
-*
-*            if (!line || line.startsWith('#'))
-*                return
-*			
-*            def parts = line.split('=', 2)
-*
-*            if (parts.size() == 2) {
-*				if (!parts[0].endsWith("_script_required"))
-*					return
-*
-*                def key = parts[0].trim()
-*                def value = parts[1].trim().replace("\"", "")
-*
-*                config[key] = value.toBoolean()
-*            }
-*        }
-*
-*        return config
-*    }
-*
-*
-*	betterSplitter(unzipInput.out, getConfig.out, required_scripts_dict)
-*/
+	// generateConfig.out.view()
 
-	unzipInput(generateConfig.out)
+	// unzipInput(generateConfig.out)
 	// publish:
 	// backend_config = generateConfig.out
 }
