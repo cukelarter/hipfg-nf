@@ -9,13 +9,13 @@ include { UNZIP_INPUT; SPLITTER; SORT_COLUMNS; COMPARE_REF_TO_DBSNP_CHRPOS;
 
 workflow {
 	// Intake input files
-	input_files = channel.fromPath("pipeline_input.csv")
+	input_files = channel.fromPath("input/pipeline_input.csv")
 		.splitCsv(header:true)
 		.map { row -> tuple(row.tag,file(row.input_filepath)) } 
-	// input_files.view()
+	input_files.view()
 
 	UNZIP_INPUT(input_files)
-	// UNZIP_INPUT.out.view()
+	UNZIP_INPUT.out.view()
 
 	SPLITTER(UNZIP_INPUT.out)
 	// SPLITTER.out.view()
