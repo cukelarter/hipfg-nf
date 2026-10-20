@@ -4,6 +4,7 @@
 
 params {
     mdt: Path = './input/mdt_luke_local.tsv' // temporary default
+	input_dir: Path = './input/'
 	input_backend_config: Path = './input/env_vars_test_eqtl.sh'
 	params_toml: Path = './input/resource-params_relative.toml'
 }
@@ -31,20 +32,21 @@ process getConfig {
 */
 
 process GENERATE_SCRIPTS {
-	// TODO: need to find the right parameters to make these read right
-	stageInMode 'link'
+	// Note: We need to push the config in with the input parameters, maybe there is a better way (?)
+	// stageInMode 'copy'
 	// publishDir "temp", mode: "copy" //,pattern: "*.bed"
 
 	input:
-	tuple path(mdt), path(params_toml), val(sample_line)
+	tuple path(input_file), path(config), path(mdt), path(params_toml), val(sample_line)
 
 	output:
-	path "run_config.sh"
+	path "temp/run_config.sh"
 
 	script:
 	"""
 	set -x
 	uv run --project ${workflow.projectDir}/bin/hipfg/ generate-scripts --mdt ${mdt} --params_toml ${params_toml} --sample_line ${sample_line} --nextflow true
+	cp hipfg_logs/log ${workflow.projectDir}/hipfg_logs/06_gen_config.log
 	"""
 
 }
@@ -110,9 +112,10 @@ workflow {
 	// Alternative: build a "channel" that is really just channeling the row index to be read by generate_scripts
 	def n_samples=params.mdt.countLines()
 	rows_ch = channel
-		.value( tuple(file(params.mdt), file(params.params_toml)) )
-		.combine( Channel.of(2..n_samples) )
-		// .map { row -> tuple(row.mdt, row.params_toml, row.sample_line)}
+		.fromPath(file(params.mdt))
+		.splitCsv(header: true, sep: '\t')
+		.map { row -> tuple(file("${params.input_dir}/${row.'Input file'}"), file("${params.input_dir}/${row.'File config'}"), file(params.mdt), file(params.params_toml)) }
+		.merge( channel.of(2..n_samples) )
 	rows_ch.view()
 
 	GENERATE_SCRIPTS(rows_ch)
