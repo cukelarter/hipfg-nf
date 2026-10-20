@@ -34,13 +34,13 @@ process getConfig {
 process GENERATE_SCRIPTS {
 	// Note: We need to push the config in with the input parameters, maybe there is a better way (?)
 	// stageInMode 'copy'
-	// publishDir "temp", mode: "copy" //,pattern: "*.bed"
+	publishDir "temp", mode: "copy" //,pattern: "*.bed"
 
 	input:
 	tuple path(input_file), path(config), path(mdt), path(params_toml), val(sample_line)
 
 	output:
-	path "temp/run_config.sh"
+	file "temp/run_config.sh"
 
 	script:
 	"""
