@@ -12,6 +12,7 @@ hipfg_logs/
 work
 .vscode
 .nextflow.log*
+.reports
 
 # C extensions
 *.so

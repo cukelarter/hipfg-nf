@@ -4,9 +4,15 @@
 
 params {
     mdt: Path = './input/mdt_luke_local.tsv' // temporary default
-	input_dir: Path = './input/'
-	input_backend_config: Path = './input/env_vars_test_eqtl.sh'
 	params_toml: Path = './input/resource-params_relative.toml'
+}
+
+/* 
+* helper function to resolve absolute vs relative paths
+* assumes pathing is routing to MDT-CONTAINING DIRECTORY
+*/
+def resolvePath(String p) {
+    (new File(p).isAbsolute() || p.contains('://')) ? file(p) : file("${params.mdt}").parent.resolve(p)
 }
 
 /*
@@ -34,13 +40,13 @@ process getConfig {
 process GENERATE_SCRIPTS {
 	// Note: We need to push the config in with the input parameters, maybe there is a better way (?)
 	// stageInMode 'copy'
-	publishDir "temp", mode: "copy" //,pattern: "*.bed"
+	publishDir ".temp", mode: "copy" //,pattern: "*.bed"
 
 	input:
 	tuple path(input_file), path(config), path(mdt), path(params_toml), val(sample_line)
 
 	output:
-	file "temp/run_config.sh"
+	file "run_config.sh"
 
 	script:
 	"""
@@ -102,19 +108,19 @@ process betterSplitter {
 workflow {
 	// Generate Processing Order/Plans
 	main:
-	// TODO: This split is specific to row data, but may be too narrowly defined and colnames must be exact-typed
-	// rows_ch = channel
-    //     .fromPath(params.mdt)
-    //     .splitCsv(header: true, sep: '\t')
-    //     .map { row -> tuple(row.fileid,file(row.input_filepath),file(row.file_config),file(row.output_directory))}
-	// rows_ch.view()
+	
 
 	// Alternative: build a "channel" that is really just channeling the row index to be read by generate_scripts
 	def n_samples=params.mdt.countLines()
 	rows_ch = channel
 		.fromPath(file(params.mdt))
 		.splitCsv(header: true, sep: '\t')
-		.map { row -> tuple(file("${params.input_dir}/${row.'Input file'}"), file("${params.input_dir}/${row.'File config'}"), file(params.mdt), file(params.params_toml)) }
+		.map { row -> tuple(
+			file(resolvePath("${row.'Input file'}")), 
+			file(resolvePath("${row.'File config'}")), 
+			file(params.mdt), 
+			file(params.params_toml)) 
+		}
 		.merge( channel.of(2..n_samples) )
 	rows_ch.view()
 
