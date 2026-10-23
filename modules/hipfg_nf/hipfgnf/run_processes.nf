@@ -72,26 +72,15 @@ process COMPARE_REF_TO_DBSNP_CHRPOS {
 	// publishDir "temp", mode: 'copy'
 
 	input:
-	tuple val(tag), path(unzipped_input_w_chr_pos), path(run_params_file)
+	tuple val(tag), path(unzipped_input_w_chr_pos), path(run_config_file)
 
 	output:
-	tuple val(tag), path("tmp_new_refs_alts_${tag}.bed")
+	tuple val(tag), path("tmp_new_refs_alts*.bed")
 
 	script:
 	"""
 	set -x
-	# get task inputs
-	task_inputs=\$(${params.scripts_dir}/read_json_params_nf.py ${run_params_file} compare_ref_to_dbSNP_chrPos)
-	# define inputs to be filled, function-specific
-	export tag=${tag}
-	export temp_dir=.
-	export dbSNP_ref_file=${params.dbSNP_ref_file}
-	export samtools_use=${params.samtools_use}
-	export reference_genome=${params.reference_genome}
-	export scripts_dir=${params.scripts_dir}
-	run_params=\$(echo \$task_inputs | envsubst)
-
-	bash ${params.scripts_dir}/QC_scripts/compare_ref_to_dbSNP_chrPos.sh \$run_params
+	bash ${workflow.projectDir}/bin/hipfg/src/QC_scripts/compare_ref_to_dbSNP_chrPos.sh ${unzipped_input_w_chr_pos} ${run_config_file}
 	cp .command.log ${workflow.projectDir}/logs/${tag}/${tag}_04_compare-ref-to-dbsnp-chrpos.log
 	"""
 }

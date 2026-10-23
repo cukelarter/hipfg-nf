@@ -1,7 +1,7 @@
 /*
  * Pipeline parameters
 */
-include { UNZIP_INPUT; SPLITTER; SORT_COLUMNS } from './modules/hipfg_nf/hipfgnf/run_processes'
+include { UNZIP_INPUT; SPLITTER; SORT_COLUMNS; COMPARE_REF_TO_DBSNP_CHRPOS } from './modules/hipfg_nf/hipfgnf/run_processes'
 
 include { GENERATE_SCRIPTS } from './modules/hipfg_nf/hipfgnf/setup_processes'
 
@@ -17,6 +17,16 @@ params {
 def resolvePath(String p) {
     (new File(p).isAbsolute() || p.contains('://')) ? file(p) : file("${params.mdt}").parent.resolve(p)
 }
+/*
+* helper function to resolve if a specific process should be completed
+*/
+def check_process_required(config_path, String key) {
+    def prefix = key + "_script_required" + '='
+    def line = config_path.readLines().find { line -> line.startsWith(prefix) }
+    if (line == null) return null
+    return line.substring(prefix.length()).replaceAll('^"|"$', '')
+}
+// def shouldIRunThisProcess(File config, String process_name)
 
 workflow {
 	// Generate Processing Order/Plans
@@ -43,19 +53,29 @@ workflow {
 	// DROP awk for now, and add back later when required
 	run_ch=GENERATE_SCRIPTS.out
 		.map {
-			fileid,input_file,file_config,awk -> 
+			fileid, input_file, file_config, _awk -> 
 			tuple(fileid,input_file,file_config)
 		}
 	run_ch.view()
 
 	UNZIP_INPUT(run_ch)
-	UNZIP_INPUT.out.view()
+	// UNZIP_INPUT.out.view()
 
 	SPLITTER(UNZIP_INPUT.out)
-	SPLITTER.out.view()
+	// SPLITTER.out.view()
 
 	SORT_COLUMNS(SPLITTER.out)
 	SORT_COLUMNS.out.view()
+
+	// Attempt branching (testing here, move to later in script)
+	check_processes = SORT_COLUMNS.out
+		.branch{ _fileid, _input_file, file_config ->
+			process_required: check_process_required(file_config,"compare_ref_to_dbSNP_chrPos") == "1"
+			others: true
+		}
+	COMPARE_REF_TO_DBSNP_CHRPOS(check_processes.process_required)
+	prepared_inputs = check_processes.others.mix(COMPARE_REF_TO_DBSNP_CHRPOS.out)
+	prepared_inputs.view()	
 
 }
 
