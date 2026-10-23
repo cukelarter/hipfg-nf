@@ -39,10 +39,17 @@ workflow {
 	rows_ch.view()
 
 	GENERATE_SCRIPTS(rows_ch)
-	GENERATE_SCRIPTS.out.view()
 	// output: [tag, infile, run_config, awk]
-
+	// DROP awk for now, and add back later when required
+	run_ch=GENERATE_SCRIPTS.out
+		.map {
+			fileid,input_file,file_config,awk -> 
+			tuple(fileid,input_file,file_config)
+		}
+	run_ch.view()
 	
+	UNZIP_INPUT(run_ch)
+	UNZIP_INPUT.out.view()
 
 }
 

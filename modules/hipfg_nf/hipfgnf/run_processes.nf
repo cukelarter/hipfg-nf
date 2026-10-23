@@ -12,23 +12,16 @@ process UNZIP_INPUT {
 	stageInMode 'copy'
 
 	input:
-	tuple val(tag), path(input_file), path(run_params_file)
+	tuple val(tag), path(input_file), path(run_config_file)
 
 	output:
-	tuple val(tag), path("tmp_unzipped_input_${tag}.bed")
+	tuple val(tag), path("tmp_unzipped_input*.bed")
 
 	script:
 	"""
 	set -x			# logging
 	# get task inputs
-	task_inputs=\$(${params.scripts_dir}/read_json_params_nf.py ${run_params_file} unzip_input)
-	# define inputs to be filled, function-specific
-	export tag=${tag}
-	export temp_dir=.
-	export chromInfo_ref_file=${params.chromInfo_ref_file}
-	# now run!
-	run_params=\$(echo \$task_inputs | envsubst)
-	bash ${params.scripts_dir}/unzip_input.sh \$run_params
+	bash ${workflow.projectDir}/bin/hipfg/src/unzip_input.sh ${run_config_file}
 	# logging
 	mkdir -p ${workflow.projectDir}/logs/${tag}
 	cp .command.log ${workflow.projectDir}/logs/${tag}/${tag}_01_unzip-input.log
