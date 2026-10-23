@@ -6,6 +6,7 @@ __pycache__/
 # hipfg-specific ignores
 logs/
 hipfg_logs/
+.temp/
 
 # NextFlow Cache, Work, Settings, Logs
 .nextflow

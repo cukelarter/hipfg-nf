@@ -8,13 +8,13 @@
 process GENERATE_SCRIPTS {
 	// Note: We need to push the config in with the input parameters, maybe there is a better way (?)
 	// stageInMode 'copy'
-	publishDir "temp", mode: "copy" //,pattern: "*.bed"
+	publishDir ".temp", mode: "copy" //,pattern: "*.bed"
 
 	input:
-	tuple path(input_file), path(config), path(mdt), path(params_toml), val(sample_line)
+	tuple val(tag), path(input_file), path(config), path(mdt), path(params_toml), val(sample_line)
 
 	output:
-	file "temp/run_config.sh"
+	tuple val(tag), path("${input_file}"), file("run_config.sh"), file("awk_script*")
 
 	script:
 	"""
@@ -25,7 +25,10 @@ process GENERATE_SCRIPTS {
 
 }
 
-// OLD - (pre-10/2026)
+/*
+	OLD - (pre-10/2026)
+*/ 
+
 process HIPFG_NF {
 	// A different name would be good, this does a lot of things
 	// mostly related to setup

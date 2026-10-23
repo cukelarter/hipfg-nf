@@ -1,0 +1,44 @@
+# resources required for hipFG runs
+
+hipFG_root="/home/cukel/hipfg-nf/bin/hipfg"
+
+[reference]
+reference_dir="/home/cukel/hipfg-nf/bin/hipfg/reference_data/"
+reference_download_url = "https:///tf.lisanwanglab.org/GADB/download/hipFG/" # default
+
+dbSNP_hg19="."
+dbSNP_hg38="/home/jcifello/Documents/hipfg/reference_data/dbSnp.b156.hg38.all.sorted_by_chrPosPair.bed.gz"
+
+hgnc_gencode_hg19="."
+hgnc_gencode_hg38="/home/jcifello/Documents/hipfg/reference_data/resource_dir/hg38_joined_with_hgnc.reformatted.bed"
+
+reference_genome_hg19="."
+reference_genome_hg38="/home/jcifello/Documents/hipfg/reference_data/hg38.fa"
+
+genome_partition_hg38="/home/jcifello/Documents/hipfg/reference_data/gencode_partition/Annotation/bed6/hg38/formatted_output_ensembl_103_partition.hg38.bed.gz"
+genome_partition_hg19="."
+
+
+[tool]
+Giggle="/usr/bin/tabix"
+tabix_use="/usr/bin/tabix"
+samtools_use="/usr/bin/samtools"
+bgzip_use="/usr/bin/bgzip"
+
+# languages
+python_use="/usr/bin/python3"
+
+[resource]
+celltypes_dict="${hipFG_root}/resources/cell_type_metadata.tsv"
+assays="${hipFG_root}/resources/assays.txt"
+output_types="${hipFG_root}/resources/output_types.txt"
+biosample_types_list="${hipFG_root}/resources/biosample_types.txt"
+origin_to_tissue_dict="${hipFG_root}/resources/tissue_origin_to_cat.tsv"
+chromInfo_hg19="${hipFG_root}/resources/chromInfo.hg19.txt"
+chromInfo_hg38="${hipFG_root}/resources/chromInfo.hg38.txt"
+bed_schemas="${hipFG_root}/resources/BED_schemas.tsv"
+target_lookup_types="${hipFG_root}/resources/target_lookup_types.txt"
+
+[setting]
+## how much memory to use. Enter in terms of MB
+MAX_RAM=5000
