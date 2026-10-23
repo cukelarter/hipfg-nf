@@ -1,7 +1,7 @@
 /*
  * Pipeline parameters
 */
-include { UNZIP_INPUT } from './modules/hipfg_nf/hipfgnf/run_processes'
+include { UNZIP_INPUT; SPLITTER; SORT_COLUMNS } from './modules/hipfg_nf/hipfgnf/run_processes'
 
 include { GENERATE_SCRIPTS } from './modules/hipfg_nf/hipfgnf/setup_processes'
 
@@ -47,9 +47,15 @@ workflow {
 			tuple(fileid,input_file,file_config)
 		}
 	run_ch.view()
-	
+
 	UNZIP_INPUT(run_ch)
 	UNZIP_INPUT.out.view()
+
+	SPLITTER(UNZIP_INPUT.out)
+	SPLITTER.out.view()
+
+	SORT_COLUMNS(SPLITTER.out)
+	SORT_COLUMNS.out.view()
 
 }
 

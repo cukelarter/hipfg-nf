@@ -15,7 +15,7 @@ process UNZIP_INPUT {
 	tuple val(tag), path(input_file), path(run_config_file)
 
 	output:
-	tuple val(tag), path("tmp_unzipped_input*.bed")
+	tuple val(tag), path("tmp_unzipped_input*.bed"), path("${run_config_file}")
 
 	script:
 	"""
@@ -35,19 +35,18 @@ process SPLITTER {
 	// publishDir "temp", mode: 'copy'
 
 	input:
-	tuple val(tag), path(unzipped_temp_input), path(run_params_file)
+	tuple val(tag), path(unzipped_temp_input), path(run_config_file)
 
 	output:
-	tuple val(tag), path("unzipped_input_w_chr_pos_${tag}.bed")
+	tuple val(tag), path("unzipped_input*.bed"), path("${run_config_file}")
 
 	script:
 	"""
 	set -x
 	# now run!
-	python ${params.scripts_dir}/column_imputing_scripts/better_splitter.py -i ${unzipped_temp_input} -o ./unzipped_input_after_split_${tag}.bed -c ${params.chromInfo_ref_file} -ts "0-0" "0-1" "0-2" "0-3" -dg ':' --is_base_one  --chromosome_idx "0-0" --chr_start "0-1"
+	bash ${workflow.projectDir}/bin/hipfg/src/column_imputing_scripts/better_splitter.sh ${unzipped_temp_input} ${run_config_file}
 	cp .command.log ${workflow.projectDir}/logs/${tag}/${tag}_02_splitter.log
-	mv ./unzipped_input_after_split_${tag}.bed ./unzipped_input_w_chr_pos_${tag}.bed
-		"""
+	"""
 }
 
 process SORT_COLUMNS {
@@ -55,21 +54,15 @@ process SORT_COLUMNS {
 	// publishDir "temp", mode: 'copy'
 
 	input:
-	tuple val(tag), path(unzipped_split_input), path(run_params_file)
+	tuple val(tag), path(unzipped_split_input), path(run_config_file)
 
 	output:
-	tuple val(tag), path("unzipped_input_w_chr_pos_${tag}.bed")
+	tuple val(tag), path("unzipped_input_w_chr_pos*.bed"), path("${run_config_file}")
 
 	script:
 	"""
 	set -x
-	# get task inputs
-	task_inputs=\$(${params.scripts_dir}/read_json_params_nf.py ${run_params_file} sort_columns)
-	# define inputs to be filled, function-specific
-	export tag=${tag}
-	export temp_dir=.
-	run_params=\$(echo \$task_inputs | envsubst)
-	bash ${params.scripts_dir}/column_imputing_scripts/sort_columns.sh \$run_params
+	bash ${workflow.projectDir}/bin/hipfg/src/column_imputing_scripts/sort_columns.sh ${unzipped_split_input} ${run_config_file}
 	cp .command.log ${workflow.projectDir}/logs/${tag}/${tag}_03_sort-columns.log
 	"""
 }
