@@ -1,5 +1,7 @@
 # resources required for hipFG runs
 
+hipFG_root="/home/jcifello/Documents/hipfg/versions/hipFG/"
+
 [reference]
 dbSNP_hg19="."
 dbSNP_hg38="/home/jcifello/Documents/hipfg/reference_data/dbSnp.b156.hg38.all.sorted_by_chrPosPair.bed.gz"
@@ -23,16 +25,15 @@ bgzip_use="/usr/bin/bgzip"
 python_use="/usr/bin/python3"
 
 [resource]
-resources_dir="/home/jcifello/Documents/hipfg/versions/hipFG/resources" # may be blank if downstream resources are properly pointed to individually
-celltypes_dict="${resources_dir}/cell_type_metadata.tsv"
-assays="${resources_dir}/assays.txt"
-output_types="${resources_dir}/output_types.txt"
-biosample_types_list="${resources_dir}/biosample_types.txt"
-origin_to_tissue_dict="${resources_dir}/tissue_origin_to_cat.tsv"
-chromInfo_hg19="${resources_dir}/chromInfo.hg19.txt"
-chromInfo_hg38="${resources_dir}/chromInfo.hg38.txt"
-bed_schemas="${resources_dir}/BED_schemas.tsv"
-target_lookup_types="${resources_dir}/target_lookup_types.txt"
+celltypes_dict="${hipFG_root}/resources/cell_type_metadata.tsv"
+assays="${hipFG_root}/resources/assays.txt"
+output_types="${hipFG_root}/resources/output_types.txt"
+biosample_types_list="${hipFG_root}/resources/biosample_types.txt"
+origin_to_tissue_dict="${hipFG_root}/resources/tissue_origin_to_cat.tsv"
+chromInfo_hg19="${hipFG_root}/resources/chromInfo.hg19.txt"
+chromInfo_hg38="${hipFG_root}/resources/chromInfo.hg38.txt"
+bed_schemas="${hipFG_root}/resources/BED_schemas.tsv"
+target_lookup_types="${hipFG_root}/resources/target_lookup_types.txt"
 
 [setting]
 ## how much memory to use. Enter in terms of MB
