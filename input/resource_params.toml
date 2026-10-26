@@ -4,7 +4,8 @@ hipFG_root="/home/jcifello/Documents/hipfg/versions/hipFG/"
 
 [reference]
 dbSNP_hg19="."
-dbSNP_hg38="/home/jcifello/Documents/hipfg/reference_data/dbSnp.b156.hg38.all.sorted_by_chrPosPair.bed.gz"
+# dbSNP_hg38="/home/jcifello/Documents/hipfg/reference_data/dbSnp.b156.hg38.all.sorted_by_chrPosPair.bed.gz"
+dbSNP_hg38="/home/jcifello/Documents/hipfg/versions/hipfg-nf/input/dbsnp_hg38.for_eqtl_example.bed.gz"
 
 hgnc_gencode_hg19="."
 hgnc_gencode_hg38="/home/jcifello/Documents/hipfg/reference_data/resource_dir/hg38_joined_with_hgnc.reformatted.bed"

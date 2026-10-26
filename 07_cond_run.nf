@@ -1,7 +1,7 @@
 /*
  * Pipeline parameters
 */
-include { UNZIP_INPUT; SPLITTER; SORT_COLUMNS; COMPARE_REF_TO_DBSNP_CHRPOS } from './modules/hipfg_nf/hipfgnf/run_processes'
+include { UNZIP_INPUT; SPLITTER; SORT_COLUMNS; COMPARE_REF_TO_DBSNP_CHRPOS; EVALUATE_LINES } from './modules/hipfg_nf/hipfgnf/run_processes'
 
 include { GENERATE_SCRIPTS } from './modules/hipfg_nf/hipfgnf/setup_processes'
 
@@ -65,7 +65,7 @@ workflow {
 	// SPLITTER.out.view()
 
 	SORT_COLUMNS(SPLITTER.out)
-	SORT_COLUMNS.out.view()
+	// SORT_COLUMNS.out.view()
 
 	// Attempt branching (testing here, move to later in script)
 	check_processes = SORT_COLUMNS.out
@@ -74,6 +74,8 @@ workflow {
 			others: true
 		}
 	COMPARE_REF_TO_DBSNP_CHRPOS(check_processes.process_required)
+	EVALUATE_LINES(COMPARE_REF_TO_DBSNP_CHRPOS.out)
+
 	prepared_inputs = check_processes.others.mix(COMPARE_REF_TO_DBSNP_CHRPOS.out)
 	prepared_inputs.view()	
 

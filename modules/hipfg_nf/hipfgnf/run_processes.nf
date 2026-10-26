@@ -75,7 +75,7 @@ process COMPARE_REF_TO_DBSNP_CHRPOS {
 	tuple val(tag), path(unzipped_input_w_chr_pos), path(run_config_file)
 
 	output:
-	tuple val(tag), path("tmp_new_refs_alts*.bed")
+	tuple val(tag), path(unzipped_input_w_chr_pos), path("tmp_snps_ref_joined*.bed"), path("tmp_samtools_ref_seqs*.bed"), path("${run_config_file}")
 
 	script:
 	"""
@@ -84,6 +84,25 @@ process COMPARE_REF_TO_DBSNP_CHRPOS {
 	cp .command.log ${workflow.projectDir}/logs/${tag}/${tag}_04_compare-ref-to-dbsnp-chrpos.log
 	"""
 }
+
+process EVALUATE_LINES {
+	// allele verification step after joining with dbsnp
+	// publishDir "temp", mode: 'copy'
+
+	input:
+	tuple val(tag), path(unzipped_input_w_chr_pos), path(tmp_snps_ref_joined), path(tmp_samtools_ref_seqs), path(run_config_file)
+
+	output:
+	tuple val(tag), path("tmp_new_refs_alts*.bed")
+
+	script:
+	"""
+	set -x
+	bash ${workflow.projectDir}/bin/hipfg/src/QC_scripts/evaluate_lines.sh ${unzipped_input_w_chr_pos} ${run_config_file} 
+	cp .command.log ${workflow.projectDir}/logs/${tag}/${tag}_05_evaluate-lines.log
+	"""
+}
+
 
 process GENCODE_ANNOT {
 	// mouthful of a name, but DBSNP lookup and drop unfound variants
