@@ -93,7 +93,7 @@ process EVALUATE_LINES {
 	tuple val(tag), path(unzipped_input_w_chr_pos), path(tmp_snps_ref_joined), path(tmp_samtools_ref_seqs), path(run_config_file)
 
 	output:
-	tuple val(tag), path("tmp_new_refs_alts*.bed")
+	tuple val(tag), path("tmp_new_refs_alts*.bed"), path("${run_config_file}")
 
 	script:
 	"""
@@ -105,27 +105,18 @@ process EVALUATE_LINES {
 
 
 process GENCODE_ANNOT {
-	// mouthful of a name, but DBSNP lookup and drop unfound variants
 	// publishDir "temp", mode: 'copy'
 
 	input:
-	tuple val(tag), path(tmp_new_refs_alts), path(run_params_file)
+	tuple val(tag), path(tmp_new_refs_alts), path(run_config_file)
 
 	output:
-	tuple val(tag), path("new_hgnc_cols_${tag}.bed")
+	tuple val(tag), path("new_hgnc_cols*.bed"), path("${run_config_file}")
 
 	script:
 	"""
 	set -x
-	# get task inputs
-	task_inputs=\$(${params.scripts_dir}/read_json_params_nf.py ${run_params_file} gencode_annot)
-	# define inputs to be filled, function-specific
-	export tag=${tag}
-	export temp_dir=.
-	export hgnc_ref_file=${params.hgnc_ref_file}
-	export hipFG_root=${params.hipFG_root}
-	run_params=\$(echo \$task_inputs | envsubst)
-	bash ${params.scripts_dir}/column_imputing_scripts/gencode_annot.sh \$run_params
+	bash ${workflow.projectDir}/bin/hipfg/src/column_imputing_scripts/gencode_annot.sh ${run_config_file}
 	cp .command.log ${workflow.projectDir}/logs/${tag}/${tag}_05_gencode-annot.log
 	"""
 }
@@ -135,22 +126,15 @@ process GET_FDRS {
 	// publishDir "temp", mode: 'copy'
 
 	input:
-	tuple val(tag), path(tmp_new_refs_alts), path(run_params_file)
+	tuple val(tag), path(tmp_new_refs_alts), path(run_config_file)
 
 	output:
-	tuple val(tag), path("tmp_all_fdrs_${tag}.txt")
+	tuple val(tag), path("tmp_all_fdrs*.txt"), path("${run_config_file}")
 
 	script:
 	"""
 	set -x
-	# get task inputs
-	task_inputs=\$(${params.scripts_dir}/read_json_params_nf.py ${run_params_file} get_fdr)
-	# define inputs to be filled, function-specific
-	export tag=${tag}
-	export temp_dir=.
-	export scripts_dir=${params.scripts_dir}
-	run_params=\$(echo \$task_inputs | envsubst)
-	bash ${params.scripts_dir}/column_imputing_scripts/get_FDRs.sh \$run_params
+	bash ${workflow.projectDir}/bin/hipfg/src/column_imputing_scripts/get_FDRs.sh \$run_params
 	cp .command.log ${workflow.projectDir}/logs/${tag}/${tag}_06_get-fdrs.log
 	"""
 }

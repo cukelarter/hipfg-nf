@@ -8,6 +8,9 @@ logs/
 hipfg_logs/
 .temp/
 
+# overwrite hipfg bin
+bin/hipfg
+
 # NextFlow Cache, Work, Settings, Logs
 .nextflow
 work
