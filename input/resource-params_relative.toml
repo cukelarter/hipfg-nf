@@ -53,6 +53,7 @@ chromInfo_hg19="${resources_dir}/chromInfo.hg19.txt"
 chromInfo_hg38="${resources_dir}/chromInfo.hg38.txt"
 bed_schemas="${resources_dir}/BED_schemas.tsv"
 target_lookup_types="${resources_dir}/target_lookup_types.txt"
+hgnc_lookup_cols="${resources_dir}/hgnc_joined_cols.txt"
 
 # TODO: remove these hard-coded external links
 # genome_partition="/project/wang4/GADB/download/hipFG/inferno_genomic_partition"

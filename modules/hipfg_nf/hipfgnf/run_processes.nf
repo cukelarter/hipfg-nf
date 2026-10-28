@@ -38,13 +38,13 @@ process SPLITTER {
 	tuple val(tag), path(unzipped_temp_input), path(run_config_file)
 
 	output:
-	tuple val(tag), path("unzipped_input*.bed"), path("${run_config_file}")
+	tuple val(tag), path("unzipped_input_w_chr_pos*.bed"), path("${run_config_file}")
 
 	script:
 	"""
 	set -x
 	# now run!
-	bash ${workflow.projectDir}/bin/hipfg/src/column_imputing_scripts/better_splitter.sh ${unzipped_temp_input} ${run_config_file}
+	bash ${workflow.projectDir}/bin/hipfg/src/column_imputing_scripts/better_splitter.sh ${run_config_file}
 	cp .command.log ${workflow.projectDir}/logs/${tag}/${tag}_02_splitter.log
 	"""
 }
@@ -57,12 +57,12 @@ process SORT_COLUMNS {
 	tuple val(tag), path(unzipped_split_input), path(run_config_file)
 
 	output:
-	tuple val(tag), path("unzipped_input_w_chr_pos*.bed"), path("${run_config_file}")
+	tuple val(tag), path("unzipped_input_w_chr_pos.bed"), path("${run_config_file}")
 
 	script:
 	"""
 	set -x
-	bash ${workflow.projectDir}/bin/hipfg/src/column_imputing_scripts/sort_columns.sh ${unzipped_split_input} ${run_config_file}
+	bash ${workflow.projectDir}/bin/hipfg/src/column_imputing_scripts/sort_columns.sh ${run_config_file}
 	cp .command.log ${workflow.projectDir}/logs/${tag}/${tag}_03_sort-columns.log
 	"""
 }
@@ -80,7 +80,7 @@ process COMPARE_REF_TO_DBSNP_CHRPOS {
 	script:
 	"""
 	set -x
-	bash ${workflow.projectDir}/bin/hipfg/src/QC_scripts/compare_ref_to_dbSNP_chrPos.sh ${unzipped_input_w_chr_pos} ${run_config_file}
+	bash ${workflow.projectDir}/bin/hipfg/src/QC_scripts/compare_ref_to_dbSNP_chrPos.sh ${run_config_file}
 	cp .command.log ${workflow.projectDir}/logs/${tag}/${tag}_04_compare-ref-to-dbsnp-chrpos.log
 	"""
 }
@@ -98,7 +98,7 @@ process EVALUATE_LINES {
 	script:
 	"""
 	set -x
-	bash ${workflow.projectDir}/bin/hipfg/src/QC_scripts/evaluate_lines.sh ${unzipped_input_w_chr_pos} ${run_config_file} 
+	bash ${workflow.projectDir}/bin/hipfg/src/QC_scripts/evaluate_lines.sh ${run_config_file} 
 	cp .command.log ${workflow.projectDir}/logs/${tag}/${tag}_05_evaluate-lines.log
 	"""
 }

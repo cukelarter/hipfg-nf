@@ -38,6 +38,7 @@ chromInfo_hg19="${hipFG_root}/resources/chromInfo.hg19.txt"
 chromInfo_hg38="${hipFG_root}/resources/chromInfo.hg38.txt"
 bed_schemas="${hipFG_root}/resources/BED_schemas.tsv"
 target_lookup_types="${hipFG_root}/resources/target_lookup_types.txt"
+hgnc_lookup_cols="${hipFG_root}/resources/hgnc_joined_cols.txt"
 
 [setting]
 ## how much memory to use. Enter in terms of MB
