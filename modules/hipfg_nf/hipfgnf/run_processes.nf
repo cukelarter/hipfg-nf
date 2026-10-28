@@ -111,12 +111,12 @@ process GENCODE_ANNOT {
 	tuple val(tag), path(tmp_new_refs_alts), path(run_config_file)
 
 	output:
-	tuple val(tag), path(".new_hgnc_cols*.bed"), path("${run_config_file}")
+	tuple val(tag), path("new_hgnc_cols*.bed"), path("${run_config_file}")
 
 	script:
 	"""
 	set -x
-	bash ${workflow.projectDir}/bin/hipfg/src/column_imputing_scripts/gencode_annot.sh ${tmp_new_refs_alts} ${run_config_file}
+	bash ${workflow.projectDir}/bin/hipfg/src/column_imputing_scripts/gencode_annot.sh ${run_config_file}
 	cp .command.log ${workflow.projectDir}/logs/${tag}/${tag}_05_gencode-annot.log
 	"""
 }
