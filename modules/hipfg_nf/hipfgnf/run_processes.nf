@@ -111,7 +111,7 @@ process GENCODE_ANNOT {
 	tuple val(tag), path(tmp_new_refs_alts), path(run_config_file)
 
 	output:
-	tuple val(tag), path("new_hgnc_cols*.bed"), path("${run_config_file}")
+	tuple val(tag), path("new_hgnc_cols*.bed")
 
 	script:
 	"""
@@ -129,12 +129,12 @@ process GET_FDRS {
 	tuple val(tag), path(tmp_new_refs_alts), path(run_config_file)
 
 	output:
-	tuple val(tag), path("tmp_all_fdrs*.txt"), path("${run_config_file}")
+	tuple val(tag), path("tmp_all_fdrs*.txt")
 
 	script:
 	"""
 	set -x
-	bash ${workflow.projectDir}/bin/hipfg/src/column_imputing_scripts/get_FDRs.sh ${tmp_new_refs_alts} ${run_config_file}
+	bash ${workflow.projectDir}/bin/hipfg/src/column_imputing_scripts/get_FDRs.sh ${run_config_file}
 	cp .command.log ${workflow.projectDir}/logs/${tag}/${tag}_06_get-fdrs.log
 	"""
 }
@@ -144,16 +144,17 @@ process JOIN_MULTI_COLS {
 	// publishDir "temp", mode: 'copy'
 
 	input:
-	tuple val(tag), path(tmp_new_refs_alts), path(new_hgnc_cols), path(tmp_all_fdrs), path(run_config_file)
+	// tuple val(tag), path(tmp_new_refs_alts), path(new_hgnc_cols), path(tmp_all_fdrs), path(run_config_file)
 	// tuple val(tag), path(files_to_join) // mutli-file join
+	tuple val(tag), path(run_config_file), path(files_to_join)
 
 	output:
-	tuple val(tag), path("unzipped_input_preformat_${tag}.bed")
+	tuple val(tag), path("unzipped_input_preformat*.bed")
 
 	script:
 	"""
 	set -x
-	bash ${params.scripts_dir}/column_imputing_scripts/join_multi_cols.sh ${run_config_file}
+	bash ${workflow.projectDir}/bin/hipfg/src/column_imputing_scripts/join_multi_cols.sh ${run_config_file}
 	cp .command.log ${workflow.projectDir}/logs/${tag}/${tag}_07_join-multi-cols.log
 	"""
 	// bash ${params.scripts_dir}/column_imputing_scripts/join_multi_cols.sh ${files_to_join} ./unzipped_input_preformat_${tag}.bed
@@ -164,7 +165,7 @@ process RUN_AWK_SCRIPT {
 	// publishDir "temp", mode: 'copy'
 
 	input:
-	tuple val(tag), path(unzipped_input_preformat)
+	tuple val(tag), path(unzipped_input_preformat), path(awk_script)
 
 	output:
 	tuple val(tag), path("formatted_output_${tag}.bed")
@@ -172,8 +173,7 @@ process RUN_AWK_SCRIPT {
 	script:
 	"""
 	set -x
-	cp /mnt/ebs/jackal/users/carterlu/hipFG_nextflow/auto_pipeline_nf/awk_scripts/awk_script_${tag}.sh .
-	bash ${workflow.projectDir}/awk_scripts/awk_script_${tag}.sh ${unzipped_input_preformat} ./formatted_output_${tag}.bed
+	bash ${awk_script} ${unzipped_input_preformat} ./formatted_output_${tag}.bed
 	cp .command.log ${workflow.projectDir}/logs/${tag}/${tag}_08_run-awk-script.log
 	"""
 }
