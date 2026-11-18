@@ -4,7 +4,7 @@
 include { UNZIP_INPUT; SPLITTER; SORT_COLUMNS; 
 			COMPARE_REF_TO_DBSNP_CHRPOS; EVALUATE_LINES;
 			GENCODE_ANNOT; GET_FDRS; JOIN_MULTI_COLS; 
-			RUN_AWK_SCRIPT;
+			RUN_AWK_SCRIPT; FINAL_SORT; GZIP_FINAL; FILTER_BY_FDR
 		} from './modules/hipfg_nf/hipfgnf/run_processes'
 
 include { GENERATE_SCRIPTS } from './modules/hipfg_nf/hipfgnf/setup_processes'
@@ -130,7 +130,6 @@ workflow {
 			tuple(fileid,file_config)
 	}
 	.join(join_channel)
-	join_channel.view()
 	// At long last, call the join process
 	JOIN_MULTI_COLS(join_channel)
 
@@ -143,7 +142,49 @@ workflow {
 	}
 	)
 	RUN_AWK_SCRIPT(awk_channel)
-	RUN_AWK_SCRIPT.out.view()
+
+	//// FILTER BY FDR
+	// use channels to save whether process needs to run. Have to use gen_scripts output to fetch the run_config
+	check_processes_filterbyfdr = RUN_AWK_SCRIPT.out
+	.join(
+			GENERATE_SCRIPTS.out.map{
+				fileid, _input_file, file_config, _awk -> 
+			tuple(fileid, file_config)
+	})
+	.branch{ _fileid, _formatted_output, file_config ->
+		required: check_process_required(file_config,"filter_by_fdr") == "1"
+		other: true
+	}
+
+	FILTER_BY_FDR(check_processes_filterbyfdr.required)
+	
+	filtered_out = FILTER_BY_FDR.out
+		.join(
+			GENERATE_SCRIPTS.out.map{
+				fileid, _input_file, file_config, _awk -> 
+			tuple(fileid, file_config)
+	})
+
+	filtered_channel = check_processes_filterbyfdr.other.mix(filtered_out)
+
+	//// sort BED-like outputs TODO: add skip for GWAS data
+	FINAL_SORT(filtered_channel)
+
+	// // assemble the channel for gzip
+	zip_channel = GENERATE_SCRIPTS.out.map{
+		fileid, _input_file, file_config, _awk -> 
+			tuple(fileid,file_config)
+	}
+	.join(FINAL_SORT.out)
+	.map {
+			fileid, file_config, formatted_file -> 
+			tuple(fileid, formatted_file, file_config)
+		}
+
+	// zip_channel.view()
+
+	GZIP_FINAL(zip_channel)
+
 
 	// note to self: use transpose, collect later when splitting and remerging files
 }

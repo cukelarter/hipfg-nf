@@ -178,7 +178,7 @@ process RUN_AWK_SCRIPT {
 	"""
 }
 
-process FILTER_BY_FDR {
+process FILTER_BY_FDR_OLD {
 	// run awk script, which is generated separately in hipFG command
 	// publishDir "temp", mode: 'copy'
 
@@ -209,20 +209,59 @@ process FINAL_SORT {
 	// publishDir "temp", mode: 'copy'
 
 	input:
-	tuple val(tag), path(formatted_output), path(formatted_output_signif)
+	tuple val(tag), path(formatted_output), path(run_config_file)
 
 	output:
-	tuple val(tag), path("${formatted_output}"), path("${formatted_output_signif}")
+	tuple val(tag), path("${formatted_output}")
 
 
 	script:
 	"""
 	set -x
-	bash ${params.scripts_dir}/wrapup_scripts/final_sort.sh ${formatted_output} . ${params.final_sort_strand_col} ${formatted_output} ${params.final_sort_col_order}
-	bash ${params.scripts_dir}/wrapup_scripts/final_sort.sh ${formatted_output_signif}  . ${params.final_sort_strand_col} ${formatted_output_signif} ${params.final_sort_col_order}
+	bash ${workflow.projectDir}/bin/hipfg/src/wrapup_scripts/final_sort.sh ${formatted_output} ${run_config_file}
+	
 	cp .command.log ${workflow.projectDir}/logs/${tag}/${tag}_10_final-sort.log
 	"""
+}
 
+process FILTER_BY_FDR {
+	// final sort, based on defined column definitions
+	// publishDir "temp", mode: 'copy'
+
+	input:
+	tuple val(tag), path(formatted_output), path(run_config_file)
+
+	output:
+	tuple val(tag), path("formatted_output_${tag}_*bed")
+
+
+	script:
+	"""
+	set -x
+	bash ${workflow.projectDir}/bin/hipfg/src/wrapup_scripts/filter_by_fdr.sh ${formatted_output} ${tag} ${run_config_file}
+	
+	cp .command.log ${workflow.projectDir}/logs/${tag}/${tag}_9b_filter-by-fdr.log
+	"""
+}
+
+process GZIP_FINAL {
+	// final sort, based on defined column definitions
+	// publishDir "temp", mode: 'copy'
+
+	input:
+	tuple val(tag), path(sorted_output), path(run_config_file)
+
+	output:
+	tuple val(tag), path("${sorted_output}.gz")
+
+
+	script:
+	"""
+	set -x
+	bash ${workflow.projectDir}/bin/hipfg/src/wrapup_scripts/gzip_final.sh ${sorted_output} ${run_config_file}
+	
+	cp .command.log ${workflow.projectDir}/logs/${tag}/${tag}_11_gzip-final.log
+	"""
 }
 
 process ZIP_AND_TABIX {
