@@ -31,6 +31,13 @@ def check_process_required(config_path, String key) {
     return line.substring(prefix.length()).replaceAll('^"|"$', '')
 }
 
+def branch_for_step(input_ch, step_name) {
+    return input_ch.branch { _fileid, _input_file, file_config, _log ->
+        required: check_process_required(file_config, step_name) == "1"
+        other: true
+    }
+}
+
 workflow {
 	// Generate Processing Order/Plans
 	main:
@@ -64,7 +71,7 @@ workflow {
 
 	//** SPLITTER BRANCHING
 	check_processes_splitter = UNZIP_INPUT.out
-		.branch{ _fileid, _input_file, file_config ->
+		.branch{ _fileid, _input_file, file_config, _log ->
 			required: check_process_required(file_config,"better_splitter") == "1"
 			other: true
 		}
@@ -75,32 +82,20 @@ workflow {
 	SORT_COLUMNS(splitter_channel)
 
 	//** DBSNP BRANCHING - always true for qtl and gwas
-	check_processes_dbsnp = SORT_COLUMNS.out
-		.branch{ _fileid, _input_file, file_config ->
-			required: check_process_required(file_config,"compare_ref_to_dbSNP_chrPos") == "1"
-			other: true
-		}
+	check_processes_dbsnp = branch_for_step(SORT_COLUMNS.out, "compare_ref_to_dbSNP_chrPos")
 	COMPARE_REF_TO_DBSNP_CHRPOS(check_processes_dbsnp.required)
 	EVALUATE_LINES(COMPARE_REF_TO_DBSNP_CHRPOS.out)
 	dbsnp_channel = check_processes_dbsnp.other.mix(EVALUATE_LINES.out)
 	// dbsnp_channel.view()
 
 	//** GENCODE ANNOT BRANCHING
-	check_processes_gencode = dbsnp_channel
-		.branch{ _fileid, _input_file, file_config ->
-			required: check_process_required(file_config,"gencode_annot") == "1"
-			other: true
-		}
+	check_processes_gencode = branch_for_step(dbsnp_channel, "gencode_annot")
 	GENCODE_ANNOT(check_processes_gencode.required)
 	gencode_channel = check_processes_gencode.other.mix(GENCODE_ANNOT.out)
 	// gencode_channel.view()	
 
 	//** GET_FDR BRANCHING
-	check_processes_getfdr = dbsnp_channel
-		.branch{ _fileid, _input_file, file_config ->
-			required: check_process_required(file_config,"get_FDRs") == "1"
-			other: true
-		}
+	check_processes_getfdr = branch_for_step(dbsnp_channel, "get_FDRs")
 	GET_FDRS(check_processes_getfdr.required)
 	fdrs_channel = check_processes_getfdr.other.mix(GET_FDRS.out)
 	// fdrs_channel.view()	
@@ -112,24 +107,21 @@ workflow {
 
 	// Max width of multi-col join: 3
 		// join 3 split channels    // emit first tuple entries, tag and data file
-	join_channel=dbsnp_channel   .map{ tuple -> tuple[0..1] }
-	.join(fdrs_channel           .map{ tuple -> tuple[0..1] }
-	.join(gencode_channel        .map{ tuple -> tuple[0..1] }
+	join_channel=dbsnp_channel
+	.join(fdrs_channel
+	.join(gencode_channel
 	))
 		// get unique files, nest them, and pass into next step
 	.map{ cols -> 
 		def tag = cols[0]
-		// def config = cols[2]
-		def files = cols[1..-1]
-			.unique()
-		tuple(tag, files)
+		def groups = cols[1..-1].collate(3)
+
+		def files = groups.collect { group -> group[0] }.unique()
+		def file_config = groups[0][1]
+		def logs = groups.collect {group -> group[2] }.unique()
+		tuple(tag, files, file_config, logs)
 	}
-		// join with original config
-	join_channel=GENERATE_SCRIPTS.out.map{
-		fileid, _input_file, file_config, _awk -> 
-			tuple(fileid,file_config)
-	}
-	.join(join_channel)
+
 	// At long last, call the join process
 	JOIN_MULTI_COLS(join_channel)
 
@@ -141,61 +133,26 @@ workflow {
 			tuple(fileid, awk)
 	}
 	)
+
 	RUN_AWK_SCRIPT(awk_channel)
 
-	//// FILTER BY FDR
-	// use channels to save whether process needs to run. Have to use gen_scripts output to fetch the run_config
-	check_processes_filterbyfdr = RUN_AWK_SCRIPT.out
-	.join(
-			GENERATE_SCRIPTS.out.map{
-				fileid, _input_file, file_config, _awk -> 
-			tuple(fileid, file_config)
-	})
-	.branch{ _fileid, _formatted_output, file_config ->
-		required: check_process_required(file_config,"filter_by_fdr") == "1"
-		other: true
-	}
-
+	check_processes_filterbyfdr = branch_for_step(RUN_AWK_SCRIPT.out, "filter_by_fdr")
 	FILTER_BY_FDR(check_processes_filterbyfdr.required)
 	
-	filtered_out = FILTER_BY_FDR.out
-		.join(
-			GENERATE_SCRIPTS.out.map{
-				fileid, _input_file, file_config, _awk -> 
-			tuple(fileid, file_config)
-	})
-
-	filtered_channel = check_processes_filterbyfdr.other.mix(filtered_out)
+	filter_outs_by_signif_level = FILTER_BY_FDR.out.flatMap { fileid, files, file_config, log ->
+    	files.collect { file ->
+        tuple(fileid, file, file_config, log)
+    }
+	}
+	
+	filtered_channel = check_processes_filterbyfdr.other.mix(filter_outs_by_signif_level)
 
 	//// sort BED-like outputs TODO: add skip for GWAS data
 	FINAL_SORT(filtered_channel)
 
-	// // assemble the channel for gzip
-	zip_channel = GENERATE_SCRIPTS.out.map{
-		fileid, _input_file, file_config, _awk -> 
-			tuple(fileid,file_config)
-	}
-	.join(FINAL_SORT.out)
-	.map {
-			fileid, file_config, formatted_file -> 
-			tuple(fileid, formatted_file, file_config)
-		}
+	GZIP_FINAL(FINAL_SORT.out)
 
-	// zip_channel.view()
-
-	GZIP_FINAL(zip_channel)
-
-	tabix_channel = GENERATE_SCRIPTS.out.map{
-		fileid, _input_file, file_config, _awk -> 
-			tuple(fileid,file_config)
-	}
-	.join(GZIP_FINAL.out)
-	.map {
-			fileid, file_config, formatted_file -> 
-			tuple(fileid, formatted_file, file_config)
-		}
-
-	TABIX_ON_ZIPPED(tabix_channel)
+	TABIX_ON_ZIPPED(GZIP_FINAL.out)
 	// note to self: use transpose, collect later when splitting and remerging files
 }
 
