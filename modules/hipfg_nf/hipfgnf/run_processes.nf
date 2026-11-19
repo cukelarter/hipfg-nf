@@ -264,6 +264,23 @@ process GZIP_FINAL {
 	"""
 }
 
+process TABIX_ON_ZIPPED {
+	input:
+	tuple val(tag), path(zipped_output), path(run_config_file)
+
+	output:
+	tuple val(tag), path("${zipped_output}.tbi")
+
+	script:
+	"""
+	set -x
+	bash ${workflow.projectDir}/bin/hipfg/src/wrapup_scripts/tabix_on_zipped.sh ${zipped_output} ${run_config_file}
+	
+	cp .command.log ${workflow.projectDir}/logs/${tag}/${tag}_12_tabix-on-zipped.log
+	"""
+
+}
+
 process ZIP_AND_TABIX {
 	// zip the files, and index them with tabix
 	publishDir "final_results", mode: 'copy'

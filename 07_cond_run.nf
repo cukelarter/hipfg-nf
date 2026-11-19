@@ -4,7 +4,7 @@
 include { UNZIP_INPUT; SPLITTER; SORT_COLUMNS; 
 			COMPARE_REF_TO_DBSNP_CHRPOS; EVALUATE_LINES;
 			GENCODE_ANNOT; GET_FDRS; JOIN_MULTI_COLS; 
-			RUN_AWK_SCRIPT; FINAL_SORT; GZIP_FINAL; FILTER_BY_FDR
+			RUN_AWK_SCRIPT; FINAL_SORT; GZIP_FINAL; FILTER_BY_FDR; TABIX_ON_ZIPPED
 		} from './modules/hipfg_nf/hipfgnf/run_processes'
 
 include { GENERATE_SCRIPTS } from './modules/hipfg_nf/hipfgnf/setup_processes'
@@ -185,7 +185,17 @@ workflow {
 
 	GZIP_FINAL(zip_channel)
 
+	tabix_channel = GENERATE_SCRIPTS.out.map{
+		fileid, _input_file, file_config, _awk -> 
+			tuple(fileid,file_config)
+	}
+	.join(GZIP_FINAL.out)
+	.map {
+			fileid, file_config, formatted_file -> 
+			tuple(fileid, formatted_file, file_config)
+		}
 
+	TABIX_ON_ZIPPED(tabix_channel)
 	// note to self: use transpose, collect later when splitting and remerging files
 }
 
