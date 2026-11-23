@@ -126,3 +126,6 @@ get_size_and_stats_script_required="0"
 giggle_scriptgzip_final_script_required="0"
 position_splitter_script_required="0"
 reformat_interactions_script_required="0"
+qtl_workflow_required="1"
+gwas_workflow_required=0
+cc_workflow_required=0
