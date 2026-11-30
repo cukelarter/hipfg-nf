@@ -1,0 +1,85 @@
+# Default hipFG resource configuration (WIP)
+# the "don't touch these" configurations
+
+# init_config = "hipfg_production.ini" # original source for these initializations
+# we want to peel away some hard-coded links and rely on relative structure
+# we want to remove some of these, specifically, in favor of uv script recognition
+# ex: hipFG_root = "/mnt/ebs/jackal/users/carterlu/hipFG_nextflow/hipfg"
+# ex: scripts_dir="/mnt/ebs/jackal/users/carterlu/hipFG_nextflow/hipfg/src"
+
+[resource]
+# These are primarily downloaded and stored/cached locally
+# they should be downloaded as setup for run/check cached
+# otherwise, these should be moved into functions
+resources_dir="/home/cukel/hipfg-nf/bin/hipfg/resources/"  # may be blank if downstream resources are properly pointed to individually
+large_resources_dir="/home/cukel/hipfg-nf/bin/hipfg/resources/download/" # default
+resource_url = "https:///tf.lisanwanglab.org/GADB/download/hipFG/" # default
+
+# static look ups and tables. If only one genome build needed, only fill out that one.
+
+# must apply hg19/38 specifications in THIS CONFIG for persistency
+# TODO: move downloadables to separate function
+# dbSNP_hg19="/mnt/website-data/GADB/download/hipFG/dbSnp.b156.hg19.all.sorted_by_chrPosPair.bed"
+# dbSNP_hg38="/mnt/website-data/GADB/download/hipFG/dbSnp.b156.hg38.all.sorted_by_chrPosPair.bed"
+dbSNP_ref_file="/mnt/website-data/GADB/download/hipFG/dbSnp.b156.hg38.all.sorted_by_chrPosPair.bed"
+
+# downloaded
+# hgnc_gencode_hg19="/mnt/website-data/GADB/download/hipFG/hg19_joined_with_hgnc.reformatted.bed"
+# hgnc_gencode_hg38="/mnt/website-data/GADB/download/hipFG/hg38_joined_with_hgnc.reformatted.bed"
+hgnc_ref_file="/mnt/website-data/GADB/download/hipFG/hg38_joined_with_hgnc.reformatted.bed"
+
+# downloaded
+# reference_genome_hg19="/mnt/data/datasets/hg19/hg19.fa"
+# reference_genome_hg38="/mnt/data/datasets/hg38/hg38.fa"
+reference_genome="/mnt/data/datasets/hg38/hg38.fa"
+
+# should be a given, always present in run field
+# chromInfo_hg19="/mnt/ebs/jackal/users/carterlu/hipFG_nextflow/hipfg/resources/chromInfo.hg19.txt"
+# chromInfo_hg38="/mnt/ebs/jackal/users/carterlu/hipFG_nextflow/hipfg/resources/chromInfo.hg38.txt"
+chromInfo_ref_file="./resources/chromInfo.hg38.txt"
+
+# TODO: investigate partitioned by chr data feasibility
+dbSNP_dir_hg19="/mnt/website-data/GADB/download/hipFG/dbSNP_by_chr_hg19"
+
+## most end users will not modify these (we haven't)
+celltypes_dict="${resources_dir}/cell_type_metadata.tsv"
+data_categories="${resources_dir}/assay_format_data_category.tsv"
+assays="${resources_dir}/assays.txt"
+output_types="${resources_dir}/output_types.txt"
+biosample_types_list="${resources_dir}/biosample_types.txt"
+origin_to_tissue_dict="${resources_dir}/tissue_origin_to_cat.tsv"
+## mixing references here to test reference and absolute pathing
+chromInfo_hg19="${resources_dir}/chromInfo.hg19.txt"
+chromInfo_hg38="${resources_dir}/chromInfo.hg38.txt"
+bed_schemas="${resources_dir}/BED_schemas.tsv"
+target_lookup_types="${resources_dir}/target_lookup_types.txt"
+hgnc_lookup_cols="${resources_dir}/hgnc_joined_cols.txt"
+
+# TODO: remove these hard-coded external links
+# genome_partition="/project/wang4/GADB/download/hipFG/inferno_genomic_partition"
+# genome_partition="/project/wang4/FILER2/Annotationtracks/gencode_partition/Annotation"
+
+[tools]
+# hard-coded, should change downstream or include as install (docker env?)
+Giggle="/mnt/data/jeffrey/FILER_giggle/bin/giggle"
+
+# when do we use R lol
+# R_use="/mnt/data/bin/R-4.0.5/bin/R" #/ R version 4.0.5 (2021-03-31) -- "Shake and Throw"
+# Rscript_use="/mnt/data/bin/R-4.0.5/bin/Rscript"
+
+# TODO: replace these with in-python versions
+# or don't, if there's no obvious benefit
+# BEDTOOLS="/mnt/data/bin/centos/bedtools-2.29.2/bin/bedtools"
+# tabix_use="/usr/local/bin/tabix" #/ developed using version 1.13
+# samtools_use="/mnt/data/bin/centos/samtools-1.14/samtools"
+
+# should (hopefully) not be necessary with proper packaging/uv
+# as long as we get rid of places where bash is used to call py
+#python_use="/usr/local/bin/python" #/ developed with Python 3.9.4 (default, May 27 2021, 20:38:58)
+# bgzip_use="/usr/local/bin/bgzip"
+
+
+
+
+
+

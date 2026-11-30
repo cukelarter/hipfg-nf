@@ -1,0 +1,28 @@
+# Default hipFG run configuration (WIP)
+
+# init_config = "hipfg_production.ini" # original source for these initializations
+# we want to peel away some hard-coded links and rely on relative structure
+# we want to remove some of these, specifically, in favor of uv script recognition:
+# ex: hipFG_root = "/mnt/ebs/jackal/users/carterlu/hipFG_nextflow/hipfg"
+# ex: scripts_dir="/mnt/ebs/jackal/users/carterlu/hipFG_nextflow/hipfg/src"
+# run/file-specific parameters
+
+[params]
+output_dir="output"
+temp_dir="temp"
+input_dir="input"
+log_dir="logs"
+resource_dir="/home/jcifello/Documents/hipfg/versions/hipFG/resources"
+
+# pre-flight awk script generation stuff
+is_simple_mdt=true
+for_filer=false
+
+# task parameters
+signif_level="nominally_significant"
+genome_build = "hg38"
+assay = "pQTL"
+
+# TODO: make this go away
+# final_sort_col_order="chrom+chromStart+chromEnd+variant_id+pval+target_strand+ref+alt+target_gene_symbol+target_ensembl_id+target+z_score_non_ref+beta_non_ref+beta_se_non_ref+FDR+non_ref_af+qtl_dist_to_target+QC_info+target_info+user_input"
+# final_sort_strand_col="17"

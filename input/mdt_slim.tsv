@@ -1,0 +1,3 @@
+fileid	input_filepath	file_config	output_directory
+test_eqtl	./input/eqtl_example.bed	./input/config.txt	./results
+test_eqtl_2	./input/eqtl_example.bed	./input/config.txt	./results

@@ -1,0 +1,9 @@
+Embryonic
+Fetal
+Child
+Adult
+Adult, Child
+Adult, Unknown
+Not applicable
+Unknown
+Newborn

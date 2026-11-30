@@ -5,6 +5,30 @@
 	Expansion later, once one file is able to run to completion
 */
 
+process GENERATE_SCRIPTS {
+	// Note: We need to push the config in with the input parameters, maybe there is a better way (?)
+	// stageInMode 'copy'
+	publishDir ".temp", mode: "copy" //,pattern: "*.bed"
+
+	input:
+	tuple val(tag), path(input_file), path(config), path(mdt), path(params_toml), val(sample_line)
+
+	output:
+	tuple val(tag), path("${input_file}"), file("run_config.sh"), file("awk_script*")
+
+	script:
+	"""
+	set -x
+	uv run --project ${workflow.projectDir}/bin/hipfg/ generate-scripts --mdt ${mdt} --params_toml ${params_toml} --sample_line ${sample_line} --nextflow true
+	cp hipfg_logs/log ${workflow.projectDir}/hipfg_logs/06_gen_config.log
+	"""
+
+}
+
+/*
+	OLD - (pre-10/2026)
+*/ 
+
 process HIPFG_NF {
 	// A different name would be good, this does a lot of things
 	// mostly related to setup

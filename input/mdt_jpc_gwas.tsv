@@ -1,0 +1,2 @@
+FileID	Input file	File config	Genome build	Output directory
+test_gwas	/home/jcifello/Documents/hipfg/versions/hipfg-nf/input/gwas_example.bed	/home/jcifello/Documents/hipfg/versions/hipfg-nf/input/config_gwas.txt	hg38	/home/jcifello/Documents/hipfg/outputs/testing/nf_from_config
