@@ -131,3 +131,68 @@ workflow QTL_WORKFLOW {
 	GZIP_FINAL.out.mix(TABIX_ON_ZIPPED.out)
 }
 
+workflow GWAS_WORKFLOW {
+	// Generate Processing Order/Plans
+	take:
+	config_generation_channel
+	
+	main:
+	run_ch=config_generation_channel.map {
+			fileid, input_file, file_config, _awk -> 
+			tuple(fileid,input_file,file_config)
+		}
+
+	UNZIP_INPUT(run_ch)
+	
+	//** SPLITTER BRANCHING
+	check_processes_splitter = UNZIP_INPUT.out
+		.branch{ _fileid, _input_file, file_config, _log ->
+			required: check_process_required(file_config,"better_splitter") == "1"
+			other: true
+		}
+	SPLITTER(check_processes_splitter.required)
+	splitter_channel = check_processes_splitter.other.mix(SPLITTER.out)
+	
+	// // Sort columns - always occurs
+	SORT_COLUMNS(splitter_channel)
+
+	//** DBSNP BRANCHING - always true for qtl and gwas
+	check_processes_dbsnp = branch_for_step(SORT_COLUMNS.out, "compare_ref_to_dbSNP_chrPos")
+	COMPARE_REF_TO_DBSNP_CHRPOS(check_processes_dbsnp.required)
+	EVALUATE_LINES(COMPARE_REF_TO_DBSNP_CHRPOS.out)
+	dbsnp_channel = check_processes_dbsnp.other.mix(EVALUATE_LINES.out)
+
+	// // AWK script
+	awk_channel = dbsnp_channel
+	.join(
+	config_generation_channel.map{
+		fileid, _input_file, _file_config, awk -> 
+			tuple(fileid, awk)
+	}
+	)
+
+	RUN_AWK_SCRIPT(awk_channel)
+
+	check_processes_filterbyfdr = branch_for_step(RUN_AWK_SCRIPT.out, "filter_by_fdr")
+	FILTER_BY_FDR(check_processes_filterbyfdr.required)
+	
+	filter_outs_by_signif_level = FILTER_BY_FDR.out.flatMap { fileid, files, file_config, log ->
+    	files.collect { file ->
+        tuple(fileid, file, file_config, log)
+    }
+	}
+	
+	filtered_channel = check_processes_filterbyfdr.other.mix(filter_outs_by_signif_level)
+
+	// //// sort BED-like outputs TODO: add skip for GWAS data
+	FINAL_SORT(filtered_channel)
+
+	GZIP_FINAL(FINAL_SORT.out)
+
+	// // note to self: use transpose, collect later when splitting and remerging files
+
+	emit:
+	GZIP_FINAL.out.mix(GZIP_FINAL.out)
+}
+
+
