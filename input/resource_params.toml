@@ -1,6 +1,6 @@
 # resources required for hipFG runs
 
-hipFG_root="/home/jcifello/Documents/hipfg/versions/hipFG/"
+hipFG_root="/home/jcifello/Documents/hipfg/versions/hipfg-nf/bin/hipfg"
 
 [reference]
 dbSNP_hg19="."

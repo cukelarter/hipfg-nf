@@ -156,14 +156,11 @@ workflow GWAS_WORKFLOW {
 	// // Sort columns - always occurs
 	SORT_COLUMNS(splitter_channel)
 
-	//** DBSNP BRANCHING - always true for qtl and gwas
-	check_processes_dbsnp = branch_for_step(SORT_COLUMNS.out, "compare_ref_to_dbSNP_chrPos")
-	COMPARE_REF_TO_DBSNP_CHRPOS(check_processes_dbsnp.required)
+	COMPARE_REF_TO_DBSNP_CHRPOS(SORT_COLUMNS.out)
 	EVALUATE_LINES(COMPARE_REF_TO_DBSNP_CHRPOS.out)
-	dbsnp_channel = check_processes_dbsnp.other.mix(EVALUATE_LINES.out)
 
 	// // AWK script
-	awk_channel = dbsnp_channel
+	awk_channel = EVALUATE_LINES.out
 	.join(
 	config_generation_channel.map{
 		fileid, _input_file, _file_config, awk -> 
@@ -195,4 +192,16 @@ workflow GWAS_WORKFLOW {
 	GZIP_FINAL.out.mix(GZIP_FINAL.out)
 }
 
+workflow CHROMATIN_LOOPS_WORKFLOW {
+		take:
+	config_generation_channel
+	
+	main:
+	run_ch=config_generation_channel.map {
+			fileid, input_file, file_config, _awk -> 
+			tuple(fileid,input_file,file_config)
+		}
 
+	emit:
+	GZIP_FINAL.out.mix(TABIX_ON_ZIPPED.out)
+}

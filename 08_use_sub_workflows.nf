@@ -1,7 +1,7 @@
 /*
  * Pipeline parameters
 */
-include { QTL_WORKFLOW
+include { QTL_WORKFLOW; GWAS_WORKFLOW
 		} from './modules/hipfg_nf/hipfgnf/subworkflows'
 
 include { GENERATE_SCRIPTS } from './modules/hipfg_nf/hipfgnf/setup_processes'
@@ -71,9 +71,10 @@ workflow {
 
 	branches.qtl_workflow.view()
 	QTL_CHANNEL = QTL_WORKFLOW(branches.qtl_workflow)
+	GWAS_CHANNEL = GWAS_WORKFLOW(branches.gwas_workflow)
 
 	publish:
-	out_files = QTL_CHANNEL
+	out_files = QTL_CHANNEL.mix(GWAS_CHANNEL)
 }
 
 output {

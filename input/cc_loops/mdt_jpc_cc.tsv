@@ -1,0 +1,2 @@
+FileID	Input file	File config	Genome build	Output directory
+test_ccs	/home/jcifello/Documents/hipfg/versions/hipfg-nf/input/cc_loops/Schmitt_2016.Cortex_DLPFC.hg38.peakachu-merged.loops	/home/jcifello/Documents/hipfg/versions/hipfg-nf/input/cc_loops/config.txt	hg38	/home/jcifello/Documents/hipfg/outputs/testing/nf_from_config
