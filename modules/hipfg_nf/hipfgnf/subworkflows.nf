@@ -10,6 +10,7 @@
 include { UNZIP_INPUT; SPLITTER; SORT_COLUMNS; 
 			COMPARE_REF_TO_DBSNP_CHRPOS; EVALUATE_LINES;
 			GENCODE_ANNOT; GET_FDRS; JOIN_MULTI_COLS; 
+			COMPLETE_INTERACT;
 			RUN_AWK_SCRIPT; FINAL_SORT; GZIP_FINAL; FILTER_BY_FDR; TABIX_ON_ZIPPED
 		} from './run_processes'
 
@@ -202,6 +203,31 @@ workflow CHROMATIN_LOOPS_WORKFLOW {
 			tuple(fileid,input_file,file_config)
 		}
 
+	UNZIP_INPUT(run_ch)
+	
+	//** SPLITTER BRANCHING
+	check_processes_splitter = UNZIP_INPUT.out
+		.branch{ _fileid, _input_file, file_config, _log ->
+			required: check_process_required(file_config,"better_splitter") == "1"
+			other: true
+		}
+	SPLITTER(check_processes_splitter.required)
+	splitter_channel = check_processes_splitter.other.mix(SPLITTER.out)
+
+	COMPLETE_INTERACT(splitter_channel)
+
+	awk_channel = COMPLETE_INTERACT.out
+	.join(
+	config_generation_channel.map{
+		fileid, _input_file, _file_config, awk -> 
+			tuple(fileid, awk)
+	}
+	)
+
+	RUN_AWK_SCRIPT(awk_channel)
+
+
 	emit:
-	GZIP_FINAL.out.mix(TABIX_ON_ZIPPED.out)
+	RUN_AWK_SCRIPT.out
+	// GZIP_FINAL.out.mix(TABIX_ON_ZIPPED.out)
 }

@@ -268,3 +268,25 @@ process TABIX_ON_ZIPPED {
 	"""
 
 }
+
+process COMPLETE_INTERACT {
+	input:
+	tuple val(tag), path(zipped_output), path(run_config_file), path(process_log)
+
+	output:
+	tuple val(tag), path("tmp_add_anchor_genes.bed"), path(run_config_file), path(process_log)
+
+	script:
+	"""
+	set -x
+	bash ${workflow.projectDir}/bin/hipfg/src/column_imputing_scripts/complete_interact.sh ${zipped_output} ${run_config_file}
+	bash ${workflow.projectDir}/bin/hipfg/src/column_imputing_scripts/complete_interact_2.sh ${zipped_output} ${run_config_file}
+	
+	cp .command.log ${workflow.projectDir}/logs/${tag}/${tag}_3_complete_interact.log
+	cat .command.log >> ${process_log}
+	"""
+
+}
+
+
+
