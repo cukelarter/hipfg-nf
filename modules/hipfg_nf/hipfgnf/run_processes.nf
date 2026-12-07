@@ -196,7 +196,7 @@ process FINAL_SORT {
 	tuple val(tag), path(formatted_output), path(run_config_file), path(process_log)
 
 	output:
-	tuple val(tag), path("${formatted_output}"), path(run_config_file), path(process_log)
+	tuple val(tag), path("formatted_output_*bed"), path(run_config_file), path(process_log)
 
 
 	script:
@@ -204,6 +204,10 @@ process FINAL_SORT {
 	set -x
 	bash ${workflow.projectDir}/bin/hipfg/src/wrapup_scripts/final_sort.sh ${formatted_output} ${run_config_file}
 	
+	if [[ ${formatted_output} == *"_2" ]] ; then
+		mv ${formatted_output} \$(echo ${formatted_output} | rev | cut -d'_' -f2- | rev)
+	fi
+
 	cp .command.log ${workflow.projectDir}/logs/${tag}/${tag}_10_final-sort.log
 	cat .command.log >> ${process_log}
 	"""
@@ -285,8 +289,22 @@ process COMPLETE_INTERACT {
 	cp .command.log ${workflow.projectDir}/logs/${tag}/${tag}_3_complete_interact.log
 	cat .command.log >> ${process_log}
 	"""
-
 }
 
+process REFORMAT_INTERACTIONS {
+	input:
+	tuple val(tag), path(complete_interact_output), path(run_config_file), path(process_log)
 
+	output:
+	tuple val(tag), path("${complete_interact_output}_2"), path(run_config_file), path(process_log)
+
+	script:
+	"""
+	set -x
+	bash ${workflow.projectDir}/bin/hipfg/src/column_imputing_scripts/reformat_interactions.sh ${complete_interact_output} ${run_config_file}
+	
+	cp .command.log ${workflow.projectDir}/logs/${tag}/${tag}_4_reformat_interactions.log
+	cat .command.log >> ${process_log}
+	"""
+}
 
