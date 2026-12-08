@@ -1,0 +1,2 @@
+FileID	Input file	Assay	File Config	Data source	Cell type	Output directory	Genome build
+ENCFF004LQE	/home/jcifello/Documents/hipfg/versions/hipfg-nf/input/cc_loops_encode/ENCFF004LQE.bedpe	in_situ_Hi-C	/home/jcifello/Documents/hipfg/versions/hipfg-nf/input/cc_loops_encode/config.txt	ENCODE	mesodermal cell	/home/jcifello/Documents/hipfg/outputs/testing/nf_from_config	hg38
