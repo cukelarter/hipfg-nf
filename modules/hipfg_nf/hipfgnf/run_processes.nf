@@ -284,7 +284,7 @@ process COMPLETE_INTERACT {
 	"""
 	set -x
 	bash ${workflow.projectDir}/bin/hipfg/src/column_imputing_scripts/complete_interact.sh ${zipped_output} ${run_config_file}
-	bash ${workflow.projectDir}/bin/hipfg/src/column_imputing_scripts/complete_interact_2.sh ${zipped_output} ${run_config_file}
+	bash ${workflow.projectDir}/bin/hipfg/src/column_imputing_scripts/complete_interact_2.sh tmp_remaining_fields.bed ${run_config_file}
 	
 	cp .command.log ${workflow.projectDir}/logs/${tag}/${tag}_3_complete_interact.log
 	cat .command.log >> ${process_log}

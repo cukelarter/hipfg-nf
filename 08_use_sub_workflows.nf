@@ -9,6 +9,7 @@ include { GENERATE_SCRIPTS } from './modules/hipfg_nf/hipfgnf/setup_processes'
 params {
     mdt: Path = './input/mdt_luke_local.tsv' // temporary default
 	params_toml: Path = './input/resource-params_luke.toml'
+	simple_mdt: String = "true"
 }
 
 /* 
@@ -56,7 +57,8 @@ workflow {
 			file(resolvePath("${row.'Input file'}")), 
 			file(resolvePath("${row.'File config'}")), 
 			file(params.mdt), 
-			file(params.params_toml)) 
+			file(params.params_toml),
+			params.simple_mdt) 
 		}
 		.merge( channel.of(2..n_samples) )
 
