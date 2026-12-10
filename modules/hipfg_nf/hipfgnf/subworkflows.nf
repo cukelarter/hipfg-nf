@@ -237,3 +237,46 @@ workflow CHROMATIN_LOOPS_WORKFLOW {
 	emit:
 	GZIP_FINAL.out.mix(TABIX_ON_ZIPPED.out)
 }
+
+
+workflow INTERVALS_WORKFLOW {
+	// Generate Processing Order/Plans
+	take:
+	config_generation_channel
+	
+	main:
+	run_ch=config_generation_channel.map {
+			fileid, input_file, file_config, _awk -> 
+			tuple(fileid,input_file,file_config)
+		}
+
+	UNZIP_INPUT(run_ch)
+	
+	//** SPLITTER BRANCHING
+	check_processes_splitter = UNZIP_INPUT.out
+		.branch{ _fileid, _input_file, file_config, _log ->
+			required: check_process_required(file_config,"better_splitter") == "1"
+			other: true
+		}
+	SPLITTER(check_processes_splitter.required)
+	splitter_channel = check_processes_splitter.other.mix(SPLITTER.out)
+	
+	// // AWK script
+	awk_channel = splitter_channel
+	.join(
+	config_generation_channel.map{
+		fileid, _input_file, _file_config, awk -> 
+			tuple(fileid, awk)
+	}
+	)
+
+	RUN_AWK_SCRIPT(awk_channel)
+
+	FINAL_SORT(RUN_AWK_SCRIPT.out)
+
+	GZIP_FINAL(FINAL_SORT.out)
+
+	emit:
+	GZIP_FINAL.out.mix(GZIP_FINAL.out)
+}
+

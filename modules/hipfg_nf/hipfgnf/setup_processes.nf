@@ -11,7 +11,7 @@ process GENERATE_SCRIPTS {
 	publishDir ".temp", mode: "copy" //,pattern: "*.bed"
 
 	input:
-	tuple val(tag), path(input_file), path(config), path(mdt), path(params_toml), val(simple_mdt), val(sample_line)
+	tuple val(tag), path(input_file), path(config), path(mdt), path(params_toml), val(simple_mdt), val(verbose), val(sample_line)
 
 	output:
 	tuple val(tag), path("${input_file}"), file("run_config.sh"), file("awk_script*")
@@ -19,7 +19,7 @@ process GENERATE_SCRIPTS {
 	script:
 	"""
 	set -x
-	uv run --project ${workflow.projectDir}/bin/hipfg/ generate-scripts --mdt ${mdt} --params_toml ${params_toml} --sample_line ${sample_line} --nextflow true --simple_mdt ${simple_mdt}
+	uv run --project ${workflow.projectDir}/bin/hipfg/ generate-scripts --mdt ${mdt} --params_toml ${params_toml} --sample_line ${sample_line} --nextflow true --simple_mdt ${simple_mdt} --verbose ${verbose}
 	cp hipfg_logs/log ${workflow.projectDir}/hipfg_logs/06_gen_config.log
 	"""
 

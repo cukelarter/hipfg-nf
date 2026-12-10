@@ -1,0 +1,10 @@
+
+chrom=V0
+chromStart=V1
+chromEnd=V2
+name=V3
+score=V4
+strand=V5
+
+IS_BASE_ONE=False
+HAS_HEADER=False

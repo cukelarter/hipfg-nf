@@ -1,7 +1,7 @@
 /*
  * Pipeline parameters
 */
-include { QTL_WORKFLOW; GWAS_WORKFLOW; CHROMATIN_LOOPS_WORKFLOW
+include { QTL_WORKFLOW; GWAS_WORKFLOW; CHROMATIN_LOOPS_WORKFLOW; INTERVALS_WORKFLOW
 		} from './modules/hipfg_nf/hipfgnf/subworkflows'
 
 include { GENERATE_SCRIPTS } from './modules/hipfg_nf/hipfgnf/setup_processes'
@@ -10,6 +10,7 @@ params {
     mdt: Path = './input/mdt_luke_local.tsv' // temporary default
 	params_toml: Path = './input/resource-params_luke.toml'
 	simple_mdt: String = "true"
+	verbose: String = "false"
 }
 
 /* 
@@ -58,7 +59,8 @@ workflow {
 			file(resolvePath("${row.'File config'}")), 
 			file(params.mdt), 
 			file(params.params_toml),
-			params.simple_mdt) 
+			params.simple_mdt,
+			params.verbose) 
 		}
 		.merge( channel.of(2..n_samples) )
 
@@ -75,9 +77,10 @@ workflow {
 	QTL_CHANNEL = QTL_WORKFLOW(branches.qtl_workflow)
 	GWAS_CHANNEL = GWAS_WORKFLOW(branches.gwas_workflow)
 	CHROMATIN_LOOPS_CHANNEL = CHROMATIN_LOOPS_WORKFLOW(branches.cc_workflow)
+	INTERVALS_CHANNEL = INTERVALS_WORKFLOW(branches.other)
 
 	publish:
-	out_files = QTL_CHANNEL.mix(GWAS_CHANNEL).mix(CHROMATIN_LOOPS_CHANNEL)
+	out_files = QTL_CHANNEL.mix(GWAS_CHANNEL).mix(CHROMATIN_LOOPS_CHANNEL).mix(INTERVALS_CHANNEL)
 }
 
 output {
