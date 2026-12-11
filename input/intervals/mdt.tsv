@@ -1,0 +1,2 @@
+FileID	Input file	File config	Genome build	Output directory
+test_intervals	/home/jcifello/Documents/hipfg/versions/hipfg-nf/input/intervals/test_intervals.bed	/home/jcifello/Documents/hipfg/versions/hipfg-nf/input/intervals/config.txt	hg38	/home/jcifello/Documents/hipfg/outputs/testing/nf_from_config

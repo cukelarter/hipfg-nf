@@ -196,7 +196,7 @@ process FINAL_SORT {
 	tuple val(tag), path(formatted_output), path(run_config_file), path(process_log)
 
 	output:
-	tuple val(tag), path("formatted_output_*bed"), path(run_config_file), path(process_log)
+	tuple val(tag), path(formatted_output), path(run_config_file), path(process_log)
 
 
 	script:
