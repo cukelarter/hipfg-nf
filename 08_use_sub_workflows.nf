@@ -8,7 +8,7 @@ include { GENERATE_SCRIPTS } from './modules/hipfg_nf/hipfgnf/setup_processes'
 
 params {
     mdt: Path = './input/mdt_luke_local.tsv' // temporary default
-	params_toml: Path = './input/resource-params_luke.toml'
+	// params_toml: Path = './input/resource-params_luke.toml'
 	simple_mdt: String = "true"
 	verbose: String = "false"
 }

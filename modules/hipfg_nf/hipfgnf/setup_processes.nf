@@ -19,7 +19,7 @@ process GENERATE_SCRIPTS {
 	script:
 	"""
 	set -x
-	uv run --project ${workflow.projectDir}/bin/hipfg/ generate-scripts --mdt ${mdt} --params_toml ${params_toml} --sample_line ${sample_line} --nextflow true --simple_mdt ${simple_mdt} --verbose ${verbose}
+	uv run --project ${params.hipFG_root} generate-scripts --mdt ${mdt} --params_toml ${params_toml} --sample_line ${sample_line} --nextflow true --simple_mdt ${simple_mdt} --verbose ${verbose}
 	cp hipfg_logs/log ${workflow.projectDir}/hipfg_logs/06_gen_config.log
 	"""
 

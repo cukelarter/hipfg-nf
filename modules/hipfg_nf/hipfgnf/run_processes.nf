@@ -21,7 +21,7 @@ process UNZIP_INPUT {
 	"""
 	set -x			# logging
 	# get task inputs
-	bash ${workflow.projectDir}/bin/hipfg/src/unzip_input.sh ${run_config_file}
+	bash ${params.hipFG_root}/src/unzip_input.sh ${run_config_file}
 	# logging
 	mkdir -p ${workflow.projectDir}/logs/${tag}
 	cp .command.log ${workflow.projectDir}/logs/${tag}/${tag}_01_unzip-input.log
@@ -45,8 +45,11 @@ process SPLITTER {
 	"""
 	set -x
 	# now run!
-	bash ${workflow.projectDir}/bin/hipfg/src/column_imputing_scripts/better_splitter.sh ${run_config_file}
-	cp .command.log ${workflow.projectDir}/logs/${tag}/${tag}_02_splitter.log
+	# bash ${params.hipFG_root}/src/column_imputing_scripts/better_splitter.sh ${run_config_file}
+	# cp .command.log ${workflow.projectDir}/logs/${tag}/${tag}_02_splitter.log
+	# cat .command.log >> ${process_log}
+	
+	bash ${params.hipfg_dir}/src/column_imputing_scripts/better_splitter.sh ${run_config_file}
 	cat .command.log >> ${process_log}
 	"""
 }
@@ -64,7 +67,7 @@ process SORT_COLUMNS {
 	script:
 	"""
 	set -x
-	bash ${workflow.projectDir}/bin/hipfg/src/column_imputing_scripts/sort_columns.sh ${run_config_file}
+	bash ${params.hipFG_root}/src/column_imputing_scripts/sort_columns.sh ${run_config_file}
 	cp .command.log ${workflow.projectDir}/logs/${tag}/${tag}_03_sort-columns.log
 	cat .command.log >> ${process_log}
 	"""
@@ -83,7 +86,7 @@ process COMPARE_REF_TO_DBSNP_CHRPOS {
 	script:
 	"""
 	set -x
-	bash ${workflow.projectDir}/bin/hipfg/src/QC_scripts/compare_ref_to_dbSNP_chrPos.sh ${run_config_file}
+	bash ${params.hipFG_root}/src/QC_scripts/compare_ref_to_dbSNP_chrPos.sh ${run_config_file}
 	cp .command.log ${workflow.projectDir}/logs/${tag}/${tag}_04_compare-ref-to-dbsnp-chrpos.log
 	cat .command.log >> ${process_log}
 	"""
@@ -102,7 +105,7 @@ process EVALUATE_LINES {
 	script:
 	"""
 	set -x
-	bash ${workflow.projectDir}/bin/hipfg/src/QC_scripts/evaluate_lines.sh ${run_config_file} 
+	bash ${params.hipFG_root}/src/QC_scripts/evaluate_lines.sh ${run_config_file} 
 	cp .command.log ${workflow.projectDir}/logs/${tag}/${tag}_05_evaluate-lines.log
 	cat .command.log >> ${process_log}
 	"""
@@ -121,7 +124,7 @@ process GENCODE_ANNOT {
 	script:
 	"""
 	set -x
-	bash ${workflow.projectDir}/bin/hipfg/src/column_imputing_scripts/gencode_annot.sh ${run_config_file}
+	bash ${params.hipFG_root}/src/column_imputing_scripts/gencode_annot.sh ${run_config_file}
 	cp .command.log ${workflow.projectDir}/logs/${tag}/${tag}_05_gencode-annot.log
 	cat .command.log >> ${process_log}_gencode
 	"""
@@ -140,7 +143,7 @@ process GET_FDRS {
 	script:
 	"""
 	set -x
-	bash ${workflow.projectDir}/bin/hipfg/src/column_imputing_scripts/get_FDRs.sh ${run_config_file}
+	bash ${params.hipFG_root}/src/column_imputing_scripts/get_FDRs.sh ${run_config_file}
 	cp .command.log ${workflow.projectDir}/logs/${tag}/${tag}_06_get-fdrs.log
 	cat .command.log >> ${process_log}_get_fdrs
 	"""
@@ -161,7 +164,7 @@ process JOIN_MULTI_COLS {
 	script:
 	"""
 	set -x
-	bash ${workflow.projectDir}/bin/hipfg/src/column_imputing_scripts/join_multi_cols.sh ${run_config_file}
+	bash ${params.hipFG_root}/src/column_imputing_scripts/join_multi_cols.sh ${run_config_file}
 	cp .command.log ${workflow.projectDir}/logs/${tag}/${tag}_07_join-multi-cols.log
 
 	cat ${process_log_list} | sort -u | sort -t\$'\t' -k1,1 >> hipfg_process_log_${tag}.txt
@@ -202,7 +205,7 @@ process FINAL_SORT {
 	script:
 	"""
 	set -x
-	bash ${workflow.projectDir}/bin/hipfg/src/wrapup_scripts/final_sort.sh ${formatted_output} ${run_config_file}
+	bash ${params.hipFG_root}/src/wrapup_scripts/final_sort.sh ${formatted_output} ${run_config_file}
 	
 	if [[ ${formatted_output} == *"_2" ]] ; then
 		mv ${formatted_output} \$(echo ${formatted_output} | rev | cut -d'_' -f2- | rev)
@@ -227,7 +230,7 @@ process FILTER_BY_FDR {
 	script:
 	"""
 	set -x
-	bash ${workflow.projectDir}/bin/hipfg/src/wrapup_scripts/filter_by_fdr.sh ${formatted_output} ${tag} ${run_config_file}
+	bash ${params.hipFG_root}/src/wrapup_scripts/filter_by_fdr.sh ${formatted_output} ${tag} ${run_config_file}
 	
 	cp .command.log ${workflow.projectDir}/logs/${tag}/${tag}_9b_filter-by-fdr.log
 	cat .command.log >> ${process_log}
@@ -248,7 +251,7 @@ process GZIP_FINAL {
 	script:
 	"""
 	set -x
-	bash ${workflow.projectDir}/bin/hipfg/src/wrapup_scripts/gzip_final.sh ${sorted_output} ${run_config_file}
+	bash ${params.hipFG_root}/src/wrapup_scripts/gzip_final.sh ${sorted_output} ${run_config_file}
 	
 	cp .command.log ${workflow.projectDir}/logs/${tag}/${tag}_11_gzip-final.log
 	cat .command.log >> ${process_log}
@@ -265,7 +268,7 @@ process TABIX_ON_ZIPPED {
 	script:
 	"""
 	set -x
-	bash ${workflow.projectDir}/bin/hipfg/src/wrapup_scripts/tabix_on_zipped.sh ${zipped_output} ${run_config_file}
+	bash ${params.hipFG_root}/src/wrapup_scripts/tabix_on_zipped.sh ${zipped_output} ${run_config_file}
 	
 	cp .command.log ${workflow.projectDir}/logs/${tag}/${tag}_12_tabix-on-zipped.log
 	cat .command.log >> ${process_log}
@@ -283,8 +286,8 @@ process COMPLETE_INTERACT {
 	script:
 	"""
 	set -x
-	bash ${workflow.projectDir}/bin/hipfg/src/column_imputing_scripts/complete_interact.sh ${zipped_output} ${run_config_file}
-	bash ${workflow.projectDir}/bin/hipfg/src/column_imputing_scripts/complete_interact_2.sh tmp_remaining_fields.bed ${run_config_file}
+	bash ${params.hipFG_root}/src/column_imputing_scripts/complete_interact.sh ${zipped_output} ${run_config_file}
+	bash ${params.hipFG_root}/src/column_imputing_scripts/complete_interact_2.sh tmp_remaining_fields.bed ${run_config_file}
 	
 	cp .command.log ${workflow.projectDir}/logs/${tag}/${tag}_3_complete_interact.log
 	cat .command.log >> ${process_log}
@@ -301,7 +304,7 @@ process REFORMAT_INTERACTIONS {
 	script:
 	"""
 	set -x
-	bash ${workflow.projectDir}/bin/hipfg/src/column_imputing_scripts/reformat_interactions.sh ${complete_interact_output} ${run_config_file}
+	bash ${params.hipFG_root}/src/column_imputing_scripts/reformat_interactions.sh ${complete_interact_output} ${run_config_file}
 	
 	cp .command.log ${workflow.projectDir}/logs/${tag}/${tag}_4_reformat_interactions.log
 	cat .command.log >> ${process_log}
